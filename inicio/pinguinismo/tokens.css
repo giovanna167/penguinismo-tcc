@@ -1,0 +1,21 @@
+/* tokens.css — cores e tipografia do Pinguinismo (claro por padrão, escuro automático).
+   Atkinson Hyperlegible foi desenhada para máxima legibilidade. */
+:root {
+  --fonte: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --bg: #f1f4f6; --surface: #ffffff; --surface-2: #e8edf1; --line: #d3dae1;
+  --ink: #16202a; --muted: #54606d;
+  --accent: #1c5a77; --accent-ink: #ffffff; --accent-soft: #dce9f0;
+  --like: #b8234f; --danger: #b3261e; --ok: #1d7448; --focus: #0b63ce;
+  --warn-bg: #fbf0d4; --warn-line: #dcc589; --warn-ink: #59420f;
+  --r: 8px; --r-lg: 12px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10151a; --surface: #181f26; --surface-2: #212a33; --line: #2d3843;
+    --ink: #e6ebf0; --muted: #9ba8b5;
+    --accent: #8cc3dd; --accent-ink: #0e1a22; --accent-soft: #1d3341;
+    --like: #ff8fb0; --danger: #ff8d85; --ok: #7fd3a4; --focus: #7db8ff;
+    --warn-bg: #2c2510; --warn-line: #5b4c1d; --warn-ink: #ecd9a0;
+  }
+}

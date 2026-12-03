@@ -1,0 +1,25 @@
+{
+  "name": "pinguinismo",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "check": "node --check forum.js && node --check interface.js && node --check avatares.js && node --check jogos.js && node --check leitura.js && node --check App.js && node --check server.js && node --check salas.js && node --check mesa.js && node --check social.js && node --check inicio.js && node --check demo/dados.js && node --check demo/api-demo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.8",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.22.4"
+  },
+  "description": "Pinguinismo — comunidade de fóruns para pessoas autistas (TCC do grupo Lotus)"
+}

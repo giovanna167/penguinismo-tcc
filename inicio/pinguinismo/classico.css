@@ -1,0 +1,417 @@
+/* classico.css — visual da 1ª versão do Pinguinismo (preto, cinza e azul)
+   aplicado às partes que vieram depois: pata no cabeçalho, filtros, janelas,
+   ícones de perfil, curtidas, preferências de leitura e jogos. */
+
+/* ================= CABEÇALHO ================= */
+.skip-link { position: absolute; left: -9999px; top: 0; }
+.skip-link:focus { left: 10px; top: 10px; z-index: 300; background: #1e90ff; color: white; padding: 8px 12px; border-radius: 8px; }
+
+.header-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7cc4ff;
+  font-weight: bold;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.brand-paw { width: 18px; height: 28px; fill: #7cc4ff; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+.reading-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: white;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.reading-button > span:first-child { font-weight: bold; }
+.reading-button:hover { background: #222; }
+
+/* ================= BOTÕES ================= */
+.primary-btn, .secondary-btn {
+  padding: 12px 25px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.primary-btn { background: #1e90ff; border: none; color: white; }
+.primary-btn:hover { background: #3a9eff; }
+.secondary-btn { background: transparent; border: 1px solid #555; color: white; }
+.secondary-btn:hover { background: #222; }
+.text-button { background: none; border: none; color: #7cc4ff; cursor: pointer; font-size: 14px; }
+
+.banner-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ================= INÍCIO ================= */
+.catalogue-heading { text-align: center; margin-bottom: 18px; }
+.catalogue-heading h2 { margin-bottom: 16px; }
+
+.community-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 30px;
+  padding: 11px 20px;
+}
+
+.community-search input { flex: 1; background: none; border: none; outline: none; color: white; font-size: 15px; }
+.community-search > span { color: #888; }
+
+.community-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+
+.community-filters button {
+  background: #151515;
+  border: 1px solid #222;
+  color: #aaa;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.community-filters button span { opacity: 0.6; margin-left: 4px; font-weight: normal; }
+.community-filters button:hover { color: white; border-color: #333; }
+.community-filters button.active { background: #1e90ff; border-color: #1e90ff; color: white; }
+
+.catalogue-status, .community-category { display: none; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 300px);
+  justify-content: center;
+  gap: 20px;
+}
+
+.card-link[hidden] { display: none; }
+
+.home-pause {
+  margin: 40px 20px 20px;
+  padding: 35px 50px;
+  border-radius: 20px;
+  background: linear-gradient(to right, #111, #222);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-pause h2 { font-size: 26px; margin-bottom: 8px; }
+.home-pause p { color: #aaa; }
+
+/* ================= EXPLORAR ================= */
+#aba-explorar .page-heading, #aba-batepapo .page-heading, .demo-label { display: none; }
+
+.exp-post.clicavel, .perfil-post.clicavel { cursor: pointer; transition: background 0.15s; }
+.exp-post.clicavel:hover, .perfil-post.clicavel:hover { background: #111; }
+.exp-post.clicavel:focus-visible, .perfil-post.clicavel:focus-visible { outline: 2px solid #7cc4ff; outline-offset: -2px; }
+.exp-post .acoes { margin-top: 12px; }
+
+.tag-comunidade { background: none; border: none; color: #4da3ff; font-size: 13px; cursor: pointer; padding: 0; }
+.tag-comunidade:hover { text-decoration: underline; }
+
+.trend[role="button"]:focus-visible, .comunidade-item[role="button"]:focus-visible { outline: 2px solid #7cc4ff; }
+.pessoa > div { gap: 2px; }
+
+/* ================= CURTIDAS E AÇÕES ================= */
+.acoes { align-items: center; }
+.acoes button, .acoes .votos-coracao { display: inline-flex; align-items: center; gap: 6px; }
+
+.votos-coracao { background: none; padding: 0; gap: 6px; }
+.votos-coracao button { color: #888; padding: 0; border-radius: 0; }
+.votos-coracao button:hover { background: none; color: #f91880; }
+.votos-coracao b { color: #888; font-weight: normal; font-size: 14px; }
+.votos-coracao .cima.ativo, .votos-coracao.subiu b { color: #f91880; }
+.votos-coracao .cima.ativo .ico { fill: currentColor; }
+
+/* ================= PERFIL ================= */
+#perfil-status { display: flex; align-items: center; gap: 6px; }
+.profile-icon-actions { margin-bottom: 12px; }
+.profile-icon-actions .secondary-btn { padding: 6px 14px; font-size: 12px; }
+#perfil-publicacoes, #perfil-respostas { padding: 0; }
+.perfil-post-corpo p strong { display: inline-block; margin-bottom: 2px; }
+
+/* ================= POSTS NOS FÓRUNS ================= */
+.post-autor { color: white; }
+.post-tempo { color: #888; }
+
+.chip-comunidade {
+  background: #1f1f1f;
+  border: 1px solid #333;
+  color: #7cc4ff;
+  border-radius: 20px;
+}
+
+.forum-status { max-width: 800px; margin: 20px auto 0; padding: 0 20px; color: #888; font-size: 13px; }
+.empty-state { text-align: center; color: #888; padding: 30px 20px; }
+.carregando { color: #888; }
+.example-badge { border: 1px solid #333; color: #aaa; font-size: 11px; padding: 1px 6px; border-radius: 6px; margin-left: 6px; font-weight: normal; }
+.example-notice { background: #151515; border: 1px solid #222; border-radius: 12px; padding: 20px; color: #aaa; }
+.example-notice strong { color: white; display: block; margin-bottom: 6px; }
+.save-example { background: none; border: 1px solid #333; color: #aaa; border-radius: 20px; padding: 4px 12px; cursor: pointer; }
+.save-example.salvo { color: #7cc4ff; border-color: #7cc4ff; }
+.post-title-link { background: none; border: none; color: white; font-size: 18px; font-weight: bold; text-align: left; cursor: pointer; padding: 0; margin-bottom: 10px; }
+
+/* ================= CONVERSAS ================= */
+.chat-notice { text-align: center; color: #666; font-size: 12px; margin: 14px 0 -6px; }
+
+/* ================= JANELAS (MODAIS) ================= */
+.modal { position: relative; }
+.modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; color: #888; font-size: 26px; cursor: pointer; line-height: 1; }
+.modal-close:hover { color: white; }
+.field-label { font-size: 13px; color: #aaa; }
+
+.avatar-modal { max-width: 760px; max-height: 90vh; }
+.avatar-modal-heading p { color: #aaa; font-size: 14px; margin-top: 4px; }
+
+.avatar-selection-preview { display: flex; align-items: center; gap: 14px; background: #0e0e0e; border: 1px solid #222; border-radius: 14px; padding: 12px 14px; }
+.avatar-selection-preview small { display: block; color: #888; font-size: 12px; }
+.avatar-preview-image { width: 60px; height: 60px; min-width: 60px; border-radius: 50%; background: #444; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; overflow: hidden; }
+.avatar-preview-image img { width: 100%; height: 100%; object-fit: cover; }
+
+.avatar-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; max-height: 46vh; overflow-y: auto; padding: 2px; }
+.avatar-option { position: relative; background: #0e0e0e; border: 2px solid #222; border-radius: 14px; padding: 6px; cursor: pointer; color: #aaa; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.avatar-option img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: white; }
+.avatar-option > span:first-of-type { font-size: 11px; }
+.avatar-option:hover { border-color: #444; }
+.avatar-option.selected { border-color: #1e90ff; color: white; }
+.avatar-check { display: none; position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: #1e90ff; color: white; font-size: 13px; line-height: 22px; text-align: center; }
+.avatar-option.selected .avatar-check { display: block; }
+.avatar-modal-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.avatar-modal-footer > div { display: flex; gap: 8px; }
+
+.reading-settings { display: flex; flex-direction: column; gap: 10px; }
+.reading-option { display: flex; align-items: center; gap: 12px; background: #0e0e0e; border: 1px solid #222; border-radius: 12px; padding: 12px 14px; cursor: pointer; color: white; text-align: left; }
+.reading-option:hover { border-color: #333; }
+
+.toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #222; border: 1px solid #333; color: white; padding: 12px 20px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 250; }
+.toast.visible { opacity: 1; }
+
+/* ================= JOGOS ================= */
+#aba-jogos { max-width: 1100px; margin: 20px auto; padding: 0 20px; }
+.games-welcome { background: linear-gradient(to right, #111, #222); border: none; border-radius: 20px; }
+.games-welcome p { color: #aaa; }
+.game-choice { background: #151515; border: 1px solid #222; border-radius: 20px; color: white; }
+.game-choice small { color: #aaa; }
+.game-choice:hover { background: #1a1a1a; }
+.game-choice.active { border-color: #7cc4ff; }
+.game-stage { background: #111; border: 1px solid #222; border-radius: 20px; }
+.color-board { background: #151515; }
+.color-cell { background: #1f1f1f; }
+.memory-card { background: #222; }
+.memory-card:hover:not(:disabled) { background: #333; }
+.pairs-art i { background: #333; }
+
+/* ================= CELULAR ================= */
+@media (max-width: 700px) {
+  header { padding: 12px 16px; }
+  .reading-button > span:last-child { display: none; }
+  .banner { padding: 30px 24px; }
+  .banner h1 { font-size: 32px; }
+  .cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .card { width: auto; }
+  .exp-lateral { display: none; }
+  .exp-container { display: block; }
+  .home-pause { flex-direction: column; align-items: flex-start; padding: 26px; }
+}
+
+/* =====================================================================
+   ACABAMENTO PROFISSIONAL (mesma estrutura da 1ª versão, mais refinada)
+   ===================================================================== */
+* { font-family: 'Inter', Arial, Helvetica, sans-serif; }
+body { -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { letter-spacing: -0.02em; }
+
+.banner { border: 1px solid #1d1d1d; }
+.banner h1 { font-weight: 700; }
+.banner p { font-size: 16px; }
+
+/* Cards: sobem um pouco no hover em vez de "crescer" */
+.card { border-radius: 16px; transition: transform 0.2s, border-color 0.2s; }
+.card:hover { transform: translateY(-3px); border-color: #3a3a3a; }
+.card img { display: block; height: 170px; background: #1a1a1a; }
+.card h3 { font-weight: 600; }
+
+.card-stats {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #222;
+  font-size: 12px;
+  color: #7cc4ff;
+}
+
+/* Todas as comunidades em destaque, por grupo */
+.catalogo-grupos { display: flex; flex-direction: column; gap: 34px; }
+.grupo-comunidades[hidden] { display: none; }
+
+.grupo-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 16px;
+}
+
+.grupo-topo h3 { font-size: 20px; }
+.grupo-topo span { color: #888; font-size: 13px; }
+
+/* Perfil: foto clicável com selo de lápis */
+.perfil-foto { position: relative; cursor: pointer; }
+.perfil-foto::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #0b0b0b;
+  background: #1e90ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.perfil-foto:hover { filter: brightness(1.08); }
+
+/* ================= JOGOS NOVOS ================= */
+.game-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+
+.breath-art i { display: block; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #7cc4ff; box-shadow: 0 0 0 6px rgba(124, 196, 255, 0.15); }
+.sand-art { display: flex; flex-direction: column; gap: 5px; }
+.sand-art i { display: block; width: 52px; height: 4px; border-radius: 4px; background: #d9c8a3; }
+.sand-art i:nth-child(2) { width: 40px; }
+
+.respiro-controles { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; color: #aaa; font-size: 14px; }
+.respiro-controles select { background: #1a1a1a; color: white; border: 1px solid #333; border-radius: 10px; padding: 9px 12px; }
+
+.respiro-area {
+  position: relative;
+  height: 340px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: radial-gradient(circle at center, #10202c 0%, #0b0b0b 70%);
+}
+
+.respiro-circulo {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a9dcff, #3d8fd1);
+  box-shadow: 0 0 60px rgba(124, 196, 255, 0.35);
+  transform: scale(0.55);
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+}
+
+.respiro-texto { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+.respiro-texto span { font-size: 22px; font-weight: 700; color: #06243a; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4); }
+.respiro-texto small { font-size: 15px; font-weight: 600; color: #0d3a5c; }
+.respiro-ciclos { text-align: center; color: #888; font-size: 13px; margin-top: 12px; }
+
+.areia-canvas {
+  display: block;
+  width: 100%;
+  height: 380px;
+  border-radius: 16px;
+  cursor: crosshair;
+  touch-action: none;
+  background: #d9c8a3;
+}
+
+/* Quem pede menos movimento vê o círculo parado, guiado só pelo texto */
+@media (prefers-reduced-motion: reduce) { .respiro-circulo { transition: none !important; transform: scale(0.8) !important; } }
+.leitura-sem-movimento .respiro-circulo { transition: none !important; transform: scale(0.8) !important; }
+
+@media (max-width: 700px) {
+  .respiro-area { height: 280px; }
+  .respiro-circulo { width: 190px; height: 190px; }
+  .areia-canvas { height: 300px; }
+}
+
+
+/* ================= TOPO DAS COMUNIDADES =================
+   A imagem do card é pequena: esticada no topo ela ficava "estourada".
+   Agora o topo usa a mesma imagem desfocada e escurecida, como fundo. */
+.community-banner {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+
+.community-banner::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background-image: var(--banner-img);
+  background-size: cover;
+  background-position: center;
+  filter: blur(26px) saturate(1.25) brightness(0.75);
+  transform: scale(1.1);
+}
+
+.community-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 11, 11, 0) 30%, rgba(14, 14, 14, 0.95) 100%);
+}
+
+.community-icon { position: relative; z-index: 1; }
+
+/* ================= PERFIL EM TELA CHEIA ================= */
+.perfil-pagina {
+  max-width: none;
+  width: 100%;
+  border-left: none;
+  border-right: none;
+}
+
+.perfil-capa { height: 240px; }
+
+.perfil-topo, .perfil-dados, #aba-perfil .abas-internas, #aba-perfil .painel {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.perfil-topo { padding: 0 32px; }
+.perfil-dados { padding: 15px 32px 20px; }
+#aba-perfil .abas-internas { padding: 0 20px; }
+#aba-perfil .perfil-post { padding-left: 32px; padding-right: 32px; }
+
+/* ================= AVISO DE SERVIDOR ================= */
+.aviso-servidor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: #2a1f0e;
+  border-bottom: 1px solid #5c4316;
+  color: #ffd79a;
+  font-size: 14px;
+  text-align: center;
+}
+
+.aviso-servidor .secondary-btn { padding: 6px 14px; font-size: 13px; border-color: #8a6a2e; }
+
+.banner .secondary-btn { background: transparent; border: 1px solid #555; }
+.banner .secondary-btn:hover { background: #222; }
+#lateral-populares { max-height: 480px; overflow-y: auto; }

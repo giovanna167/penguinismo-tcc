@@ -1,0 +1,38 @@
+COMO RODAR O PINGUINISMO
+========================
+
+OPÇÃO A — APRESENTAÇÃO (sem MySQL, sem Node, funciona sem internet)
+--------------------------------------------------------------------
+Abra o index.html com o Live Server do VS Code (ou dê dois cliques no arquivo).
+O site percebe que o servidor não está ligado e entra no MODO APRESENTAÇÃO:
+um banco de dados de exemplo (demo/dados.js) passa a funcionar dentro do navegador.
+
+Tudo funciona: cadastro, login, publicar, comentar, responder, votar, perfil,
+Explorar e o jogo "Cartas em grupo" (dois pinguins-robô entram na sala).
+
+Conta pronta para entrar:   usua_lotus   /   pinguim123
+(ou o botão "Entrar com a conta de demonstração" na tela de login)
+
+O que for feito fica salvo no navegador. Para voltar ao estado inicial:
+botão "Modo apresentação" (canto inferior esquerdo) > Restaurar dados de exemplo,
+ou abra  index.html?demo=reset
+
+ANTES DA BANCA: abra o site uma vez no notebook da apresentação,
+clique em "Restaurar dados de exemplo" e deixe a aba aberta.
+
+
+OPÇÃO B — COM O BANCO DE DADOS DE VERDADE (MySQL)
+-------------------------------------------------
+1. Ligue o MySQL (XAMPP: botão Start no MySQL / ou o MySQL Workbench).
+2. Rode SÓ o arquivo  banco/instalar_tudo.sql
+3. Se o seu MySQL tem senha, coloque no arquivo .env:  DB_PASSWORD=sua_senha
+4. No terminal do VS Code, dentro da pasta "pinguinismo":
+      npm install        (só na primeira vez)
+      node server.js
+5. Abra no navegador:  http://localhost:3000
+
+Quando o server.js e o MySQL respondem, o site usa o banco real sozinho
+e o selo "Modo apresentação" some.
+
+Forçar um modo pela barra de endereço:
+   ?demo=1  sempre apresentação     ?demo=0  sempre banco real

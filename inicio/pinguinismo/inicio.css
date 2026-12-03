@@ -1,0 +1,35 @@
+/* inicio.css — topo da página inicial (texto + conversas recentes) */
+.banner.home-banner.inicio-hero {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 40px; align-items: start;
+  padding-top: 44px; padding-bottom: 12px;
+}
+.inicio-texto { padding-top: 8px; }
+.inicio-numeros { display: flex; gap: 28px; margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.inicio-numeros div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.inicio-numeros dt { color: var(--muted); font-size: .9rem; }
+.inicio-numeros dd { margin: 0; font-size: 1.6rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.inicio-agora { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 18px 10px; }
+.agora-topo { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.agora-mascote { width: 52px; height: 52px; object-fit: contain; border-radius: 50%; background: var(--accent-soft); padding: 4px; flex: none; }
+.agora-topo h2 { margin: 0; font-size: 1.1rem; }
+.inicio-hero .agora-topo p { margin: 2px 0 0; font-size: .9rem; color: var(--muted); max-width: none; }
+.agora-lista { list-style: none; margin: 0; padding: 0; }
+.agora-lista li + li { border-top: 1px solid var(--line); }
+.inicio-hero .agora-item { all: unset; box-sizing: border-box; display: flex; gap: 12px; width: 100%; padding: 12px 6px; cursor: pointer; border-radius: var(--r); }
+.inicio-hero .agora-item:hover { background: var(--surface-2); }
+.inicio-hero .agora-item:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.agora-item .avatar-p { flex: none; margin-top: 2px; }
+.agora-corpo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.agora-meta { font-size: .82rem; color: var(--muted); display: flex; gap: 8px; }
+.agora-meta b { color: var(--accent); }
+.agora-titulo { font-weight: 700; color: var(--ink); line-height: 1.35; }
+.agora-info { font-size: .85rem; color: var(--muted); }
+.agora-vazio { padding: 16px 4px; color: var(--muted); }
+.inicio-hero .agora-mais { margin: 6px 0 4px; padding: 6px 6px; background: none; color: var(--accent); border-radius: var(--r); font-weight: 700; }
+.inicio-hero .agora-mais:hover { background: var(--accent-soft); }
+
+@media (max-width: 860px) {
+  .banner.home-banner.inicio-hero { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
+  .inicio-numeros { gap: 20px; }
+}

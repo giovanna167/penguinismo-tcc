@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "nome": "Carinho",
+    "src": "img/avatares/pinguim-01.png"
+  },
+  {
+    "id": 2,
+    "nome": "Boas-vindas",
+    "src": "img/avatares/pinguim-02.png"
+  },
+  {
+    "id": 3,
+    "nome": "Aventureiro",
+    "src": "img/avatares/pinguim-03.png"
+  },
+  {
+    "id": 4,
+    "nome": "Herói verde",
+    "src": "img/avatares/pinguim-04.png"
+  },
+  {
+    "id": 5,
+    "nome": "Explorador",
+    "src": "img/avatares/pinguim-05.png"
+  },
+  {
+    "id": 6,
+    "nome": "Ninja",
+    "src": "img/avatares/pinguim-06.png"
+  },
+  {
+    "id": 7,
+    "nome": "Feiticeiro",
+    "src": "img/avatares/pinguim-07.png"
+  },
+  {
+    "id": 8,
+    "nome": "Guerreiro",
+    "src": "img/avatares/pinguim-08.png"
+  },
+  {
+    "id": 9,
+    "nome": "Asas amarelas",
+    "src": "img/avatares/pinguim-09.png"
+  },
+  {
+    "id": 10,
+    "nome": "Espacial",
+    "src": "img/avatares/pinguim-10.png"
+  },
+  {
+    "id": 11,
+    "nome": "Guerreiro do gelo",
+    "src": "img/avatares/pinguim-11.png"
+  },
+  {
+    "id": 12,
+    "nome": "Unicórnio",
+    "src": "img/avatares/pinguim-12.png"
+  },
+  {
+    "id": 13,
+    "nome": "Do campo",
+    "src": "img/avatares/pinguim-13.png"
+  },
+  {
+    "id": 14,
+    "nome": "Festa",
+    "src": "img/avatares/pinguim-14.png"
+  },
+  {
+    "id": 15,
+    "nome": "Elegante",
+    "src": "img/avatares/pinguim-15.png"
+  },
+  {
+    "id": 16,
+    "nome": "Arco-íris",
+    "src": "img/avatares/pinguim-16.png"
+  },
+  {
+    "id": 17,
+    "nome": "Super-herói",
+    "src": "img/avatares/pinguim-17.png"
+  },
+  {
+    "id": 18,
+    "nome": "Heroína",
+    "src": "img/avatares/pinguim-18.png"
+  },
+  {
+    "id": 19,
+    "nome": "Brincalhão",
+    "src": "img/avatares/pinguim-19.png"
+  },
+  {
+    "id": 20,
+    "nome": "Da noite",
+    "src": "img/avatares/pinguim-20.png"
+  },
+  {
+    "id": 21,
+    "nome": "Velocista",
+    "src": "img/avatares/pinguim-21.png"
+  },
+  {
+    "id": 22,
+    "nome": "Mago",
+    "src": "img/avatares/pinguim-22.png"
+  },
+  {
+    "id": 23,
+    "nome": "Cavaleiro de luz",
+    "src": "img/avatares/pinguim-23.png"
+  },
+  {
+    "id": 24,
+    "nome": "Bambu",
+    "src": "img/avatares/pinguim-24.png"
+  },
+  {
+    "id": 25,
+    "nome": "Exploradora",
+    "src": "img/avatares/pinguim-25.png"
+  },
+  {
+    "id": 26,
+    "nome": "Três espadas",
+    "src": "img/avatares/pinguim-26.png"
+  },
+  {
+    "id": 27,
+    "nome": "Olhar azul",
+    "src": "img/avatares/pinguim-27.png"
+  },
+  {
+    "id": 28,
+    "nome": "Ninja das sombras",
+    "src": "img/avatares/pinguim-28.png"
+  }
+]
