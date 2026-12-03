@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d131a" />
+  <title>Penguinismo — Portal do Especialista</title>
+  <style>
+    :root {
+      --bg-app: #0d131a;
+      --bg-surface: #151e29;
+      --bg-surface-2: #1d2938;
+      --bg-card: #151e29;
+      --border: #2c3d52;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html, body {
+      background-color: #0d131a !important;
+      color: #f1f5f9 !important;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(21, 30, 41, 0.96) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2c3d52 !important;
+      padding: 12px 24px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #f8fafc !important;
+      text-decoration: none;
+    }
+
+    .brand svg {
+      width: 24px;
+      height: 24px;
+      fill: #38bdf8 !important;
+      color: #38bdf8 !important;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .btn {
+      background: #1d2938 !important;
+      color: #f1f5f9 !important;
+      border: 1px solid #2c3d52 !important;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: #38bdf8 !important;
+      color: #38bdf8 !important;
+    }
+
+    .btn-primary {
+      background: #38bdf8 !important;
+      color: #07131c !important;
+      border-color: #38bdf8 !important;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc !important;
+      color: #07131c !important;
+    }
+
+    .btn-pin {
+      background: #1d2938 !important;
+      color: #38bdf8 !important;
+      border-color: #38bdf8 !important;
+      border-radius: 999px;
+      padding: 7px 14px;
+    }
+
+    .btn-pin.salvo {
+      background: #38bdf8 !important;
+      color: #07131c !important;
+      border-color: #38bdf8 !important;
+    }
+
+    .layout {
+      max-width: 1120px;
+      margin: 22px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 22px;
+    }
+
+    .layout.full-width {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .sidebar-card {
+      background: #151e29 !important;
+      border: 1px solid #2c3d52 !important;
+      border-radius: 16px;
+      padding: 16px;
+      height: fit-content;
+      position: sticky;
+      top: 76px;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+    }
+
+    .sidebar-card p {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .demo-box {
+      background: #1d2938;
+      border: 1px solid #2c3d52;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+
+    .demo-box strong {
+      display: block;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .demo-box span {
+      color: #38bdf8;
+      font-family: monospace;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero {
+      background: #151e29 !important;
+      border: 1px solid #2c3d52 !important;
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      color: #f8fafc;
+      max-width: 700px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 680px;
+      line-height: 1.55;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      color: #f8fafc;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-width: 260px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #1d2938 !important;
+      border: 1px solid #2c3d52 !important;
+      color: #f1f5f9 !important;
+      padding: 9px 14px 9px 36px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #38bdf8 !important;
+    }
+
+    .grupo-categoria {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .grupo-titulo {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .grupo-titulo span:last-child {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: #151e29 !important;
+      border: 1px solid #2c3d52 !important;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.18s ease;
+    }
+
+    .info-card.sem-imagem {
+      padding: 16px;
+      gap: 12px;
+    }
+
+    .info-card.clicavel {
+      cursor: pointer;
+    }
+
+    .info-card:hover {
+      border-color: #38bdf8 !important;
+      transform: translateY(-2px);
+    }
+
+    .forum-capa {
+      width: 100%;
+      height: 126px;
+      object-fit: cover;
+      background: #1d2938;
+      display: block;
+    }
+
+    .forum-corpo {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+
+    .card-handle {
+      font-size: 0.78rem;
+      color: #38bdf8;
+      font-family: monospace;
+    }
+
+    .tag-foco {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .card-nota {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .card-meta {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      border-top: 1px solid #2c3d52;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-panel {
+      background: #151e29 !important;
+      border: 1px solid #2c3d52 !important;
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      min-height: 430px;
+    }
+
+    .chat-lista-coluna {
+      border-right: 1px solid #2c3d52;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #111822;
+    }
+
+    .chat-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      max-height: 350px;
+    }
+
+    .chat-item {
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.15s;
+    }
+
+    .chat-item:hover,
+    .chat-item.ativo {
+      background: #1f2e40;
+      border-color: #38bdf8;
+      border-left: 3px solid #38bdf8;
+    }
+
+    .chat-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .chat-item span {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    .chat-janela {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chat-topo {
+      padding: 14px 18px;
+      border-bottom: 1px solid #2c3d52;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1d2938;
+    }
+
+    .chat-mensagens {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .msg {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .msg.paciente {
+      align-self: flex-start;
+      background: #1e2b3b;
+      color: #f1f5f9;
+      border: 1px solid #2c3d52;
+    }
+
+    .msg.especialista {
+      align-self: flex-end;
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .msg small {
+      display: block;
+      font-size: 0.72rem;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid #2c3d52;
+      background: #151e29;
+    }
+
+    .chat-form input {
+      flex: 1;
+      background: #1d2938 !important;
+      border: 1px solid #2c3d52 !important;
+      color: #f1f5f9 !important;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .perfil-banner {
+      height: 140px;
+      background: linear-gradient(135deg, #0f2942 0%, #0284c7 60%, #151e29 100%) !important;
+      border-bottom: 1px solid #2c3d52;
+    }
+
+    .perfil-container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px 32px;
+    }
+
+    .perfil-cabecalho {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: -46px;
+      margin-bottom: 16px;
+    }
+
+    .perfil-avatar-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #1d2938;
+      border: 3px solid #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #38bdf8;
+      overflow: hidden;
+    }
+
+    .perfil-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .perfil-acoes {
+      margin-top: 54px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .perfil-nome {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #f8fafc;
+    }
+
+    .perfil-bio {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .composer-x {
+      background: #151e29 !important;
+      border: 1px solid #2c3d52 !important;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .composer-x textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      background: #1d2938 !important;
+      border: 1px solid #2c3d52 !important;
+      color: #f1f5f9 !important;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.92rem;
+    }
+
+    .composer-x-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .post-x {
+      background: #151e29 !important;
+      border: 1px solid #2c3d52 !important;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .post-x-topo {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .post-x-acoes {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid #2c3d52;
+    }
+
+    .btn-curtir-post {
+      background: #1d2938;
+      color: #cbd5e1;
+      border: 1px solid #2c3d52;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-curtir-post:hover,
+    .btn-curtir-post.curtido {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
+    .post-comentarios-box {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid #2c3d52;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .post-comentario-linha {
+      background: #1d2938;
+      border: 1px solid #2c3d52;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+    }
+
+    .post-comentario-linha small {
+      display: block;
+      color: #38bdf8;
+      font-size: 0.73rem;
+      margin-bottom: 2px;
+    }
+
+    .post-comentario-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .post-comentario-form input {
+      flex: 1;
+      background: #1d2938;
+      border: 1px solid #2c3d52;
+      color: #f1f5f9;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .perfil-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid #2c3d52;
+      margin-top: 22px;
+      margin-bottom: 24px;
+    }
+
+    .perfil-tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #cbd5e1;
+      padding: 12px 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .perfil-tab-btn.active {
+      color: #38bdf8;
+      border-bottom-color: #38bdf8;
+    }
+
+    .perfil-vazio {
+      text-align: center;
+      padding: 36px 16px;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 13, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.aberto {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #151e29 !important;
+      border: 1px solid #2c3d52 !important;
+      border-radius: 20px;
+      max-width: 560px;
+      width: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .modal-acoes-topo {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .comentario-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comentario-item {
+      background: #1d2938;
+      border: 1px solid #2c3d52;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      color: #f1f5f9;
+    }
+
+    .comentario-item small {
+      display: block;
+      color: #38bdf8;
+      font-size: 0.74rem;
+      margin-bottom: 3px;
+    }
+
+    .enviar-paciente-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #1d2938;
+      border: 1px solid #2c3d52;
+      padding: 12px;
+      border-radius: 12px;
+    }
+
+    .enviar-paciente-box select {
+      flex: 1;
+      min-width: 180px;
+      background: #151e29;
+      color: #f1f5f9;
+      border: 1px solid #2c3d52;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .editar-campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .editar-campo label {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .editar-campo input,
+    .editar-campo textarea {
+      width: 100%;
+      background: #1d2938;
+      border: 1px solid #2c3d52;
+      color: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    footer.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(21, 30, 41, 0.96) !important;
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #2c3d52 !important;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 12px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1 !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-card {
+        position: static;
+      }
+
+      .chat-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .chat-lista-coluna {
+        border-right: none;
+        border-bottom: 1px solid #2c3d52;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="255 72 513 878" aria-hidden="true">
+          <path d="M525 87 C529.5 86.8 534.5 87.5 539 90 C543.5 92.5 548.2 96.7 552 102 C555.8 107.3 558.7 113.0 562 122 C565.3 131.0 567.7 132.3 572 156 C576.3 179.7 584.0 225.7 588 264 C592.0 302.3 593.7 362.0 596 386 C598.3 410.0 600.2 403.5 602 408 C603.8 412.5 604.8 412.0 607 413 C609.2 414.0 610.8 415.2 615 414 C619.2 412.8 619.8 419.8 632 406 C644.2 392.2 675.8 346.0 688 331 C700.2 316.0 700.5 319.3 705 316 C709.5 312.7 710.7 312.0 715 311 C719.3 310.0 726.7 309.3 731 310 C735.3 310.7 738.5 313.2 741 315 C743.5 316.8 744.2 317.3 746 321 C747.8 324.7 750.7 329.5 752 337 C753.3 344.5 754.7 349.8 754 366 C753.3 382.2 753.0 404.0 748 434 C743.0 464.0 735.0 502.5 724 546 C713.0 589.5 695.2 652.5 682 695 C668.8 737.5 655.7 773.3 645 801 C634.3 828.7 627.3 844.2 618 861 C608.7 877.8 598.2 891.5 589 902 C579.8 912.5 570.7 918.8 563 924 C555.3 929.2 549.5 931.0 543 933 C536.5 935.0 530.7 935.8 524 936 C517.3 936.2 509.8 935.7 503 934 C496.2 932.3 492.0 932.2 483 926 C474.0 919.8 459.2 908.5 449 897 C438.8 885.5 430.3 872.3 422 857 C413.7 841.7 409.0 831.5 399 805 C389.0 778.5 374.8 740.0 362 698 C349.2 656.0 336.2 612.0 322 553 C307.8 494.0 285.5 385.5 277 344 C268.5 302.5 272.2 316.7 271 304 C269.8 291.3 269.3 276.8 270 268 C270.7 259.2 272.5 255.5 275 251 C277.5 246.5 280.5 243.0 285 241 C289.5 239.0 296.0 237.8 302 239 C308.0 240.2 315.5 243.7 321 248 C326.5 252.3 320.5 240.2 335 265 C349.5 289.8 393.3 372.8 408 397 C422.7 421.2 418.0 408.0 423 410 C428.0 412.0 434.5 410.3 438 409 C441.5 407.7 442.3 406.0 444 402 C445.7 398.0 444.5 413.5 448 385 C451.5 356.5 459.5 271.5 465 231 C470.5 190.5 475.5 163.2 481 142 C486.5 120.8 492.8 112.5 498 104 C503.2 95.5 507.5 93.8 512 91 C516.5 88.2 520.5 87.2 525 87 z"/>
+        </svg>
+        <span>Penguinismo</span>
+        <span class="brand-badge">Especialista</span>
+      </a>
+      <div class="top-actions">
+        <span id="usuario-logado">@espec_psico_line</span>
+        <button type="button" class="btn" onclick="sair()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="layout-principal">
+    <aside class="sidebar-card" id="sidebar-especialista">
+      <div class="pill-status">
+        <span class="dot"></span>
+        <span>Painel Profissional</span>
+      </div>
+      <p>Ambiente para acompanhar usuários autistas cadastrados, comentar em que cada fórum ajuda, salvar referências e conversar no chat.</p>
+      <div class="demo-box">
+        <strong>Especialista ativo</strong>
+        <span id="handle-sidebar">line</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section id="aba-inicio" class="tab-view active">
+        <div class="hero">
+          <h1>Acompanhamento direto e acolhedor com usuários autistas</h1>
+          <p>Veja os usuários autistas cadastrados e utilize a aba Conversas para procurar e falar com eles.</p>
+        </div>
+
+        <div class="section-header">
+          <h2>Usuários autistas cadastrados</h2>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="text" class="search-input" id="busca-paciente" placeholder="Buscar usuário por nome ou @..." oninput="filtrarPacientes()" />
+            </div>
+            <button type="button" class="btn" onclick="carregarUsuariosAutistasDaAPI(true)">Atualizar</button>
+          </div>
+        </div>
+
+        <div id="status-api-usuarios" style="font-size: 0.78rem; color: var(--muted);"></div>
+        <div class="cards-grid" id="grid-pacientes"></div>
+      </section>
+
+      <section id="aba-foruns" class="tab-view">
+        <div class="section-header">
+          <h2>Fóruns da Plataforma</h2>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="text" class="search-input" id="busca-forum-aba" placeholder="Buscar fórum..." oninput="filtrarForuns()" />
+          </div>
+        </div>
+
+        <p class="card-nota">Clique em um fórum para salvar, enviar a um usuário autista cadastrado ou comentar.</p>
+        <div id="conteudo-foruns-categorias"></div>
+      </section>
+
+      <section id="aba-conversas" class="tab-view">
+        <div class="section-header">
+          <h2>Chat com Usuários Autistas</h2>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-lista-coluna">
+            <div class="search-box" style="min-width: 100%;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="text" class="search-input" id="busca-usuario-chat" placeholder="Pesquisar usuário cadastrado..." oninput="filtrarUsuariosAutistasChat(this.value)" />
+            </div>
+            <div class="chat-lista" id="lista-chats"></div>
+          </div>
+
+          <div class="chat-janela">
+            <div class="chat-topo">
+              <div>
+                <strong id="chat-paciente-nome">Selecione um usuário</strong>
+                <div style="font-size: 0.78rem; color: var(--muted);" id="chat-paciente-handle"></div>
+              </div>
+              <span class="brand-badge">Chat Ativo</span>
+            </div>
+
+            <div class="chat-mensagens" id="chat-mensagens"></div>
+
+            <form class="chat-form" onsubmit="enviarMensagem(event)">
+              <input type="text" id="input-mensagem" placeholder="Digite sua mensagem..." autocomplete="off" required />
+              <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="aba-perfil" class="tab-view">
+        <div class="perfil-banner"></div>
+        <div class="perfil-container">
+          <div class="perfil-cabecalho">
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <div class="perfil-avatar-wrap" id="perfil-avatar">
+                <img id="perfil-avatar-img" src="../pinguinismo/img/apply_the_exact_same_badge_and_sunflower_lanyard_from_the_first_image_data (1).png" alt="Avatar do especialista" onerror="this.style.display='none'; this.parentNode.textContent='E';" />
+              </div>
+              <div>
+                <h2 class="perfil-nome" id="perfil-nome-exibicao">Especialista</h2>
+                <p class="perfil-bio" id="perfil-bio-exibicao">Acompanhamento profissional, indicação de fóruns e notas de rotina.</p>
+                <span class="card-handle" id="perfil-handle-exibicao">@espec_psico_line</span>
+              </div>
+            </div>
+
+            <div class="perfil-acoes">
+              <button type="button" class="btn" onclick="editarPerfil(event)">Editar perfil</button>
+              <button type="button" class="btn" onclick="sair()">Sair</button>
+            </div>
+          </div>
+
+          <form class="composer-x" onsubmit="publicarNoPerfil(event)">
+            <textarea id="texto-post-x" maxlength="280" placeholder="Escreva uma nota, reflexão ou orientação curta no seu perfil..." required></textarea>
+            <div class="composer-x-footer">
+              <span style="font-size: 0.78rem; color: var(--muted);" id="contador-x">0 / 280</span>
+              <button type="submit" class="btn btn-primary">Publicar</button>
+            </div>
+          </form>
+
+          <div class="perfil-tabs">
+            <button type="button" class="perfil-tab-btn active" id="ptab-postagens" onclick="mudarSubAbaPerfil('postagens')">Publicações</button>
+            <button type="button" class="perfil-tab-btn" id="ptab-salvos" onclick="mudarSubAbaPerfil('salvos')">Salvos</button>
+            <button type="button" class="perfil-tab-btn" id="ptab-indicacoes" onclick="mudarSubAbaPerfil('indicacoes')">Indicações</button>
+          </div>
+
+          <div id="perfil-conteudo-aba"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL FÓRUM -->
+  <div class="modal-backdrop" id="modal-forum" onclick="fecharModalBackdrop(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <span class="tag-foco" id="modal-forum-categoria">Categoria</span>
+          <h3 id="modal-forum-titulo" style="margin-top: 6px; font-size: 1.25rem; color: #f8fafc;">Fórum</h3>
+          <p class="card-nota" id="modal-forum-resumo" style="margin-top: 4px;"></p>
+        </div>
+        <div class="modal-acoes-topo">
+          <button type="button" class="btn btn-pin" id="btn-salvar-forum" onclick="alternarSalvarForumAtual()">Salvar</button>
+          <button type="button" class="btn" onclick="fecharModalForum()">Fechar</button>
+        </div>
+      </div>
+
+      <div class="enviar-paciente-box">
+        <select id="select-paciente-envio"></select>
+        <button type="button" class="btn btn-primary" onclick="enviarForumParaPaciente()">Enviar ao usuário</button>
+      </div>
+
+      <div>
+        <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: #f8fafc;">Comentário do especialista sobre este fórum</h4>
+        <form style="display: flex; gap: 8px;" onsubmit="adicionarComentarioAjuda(event)">
+          <input type="text" id="input-comentario-ajuda" class="search-input" style="padding-left: 12px;" placeholder="Escreva seu comentário sobre este fórum..." required />
+          <button type="submit" class="btn btn-primary">Comentar</button>
+        </form>
+      </div>
+
+      <div class="comentario-lista" id="lista-comentarios-forum"></div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR PERFIL -->
+  <div class="modal-backdrop" id="modal-editar-perfil" style="z-index: 999;" onclick="fecharModalEditarPerfilBackdrop(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 1.2rem; color: #f8fafc;">Editar perfil</h3>
+          <p class="card-nota" style="margin-top: 4px;">Altere seu nome ou apelido e sua bio.</p>
+        </div>
+        <button type="button" class="btn" onclick="fecharModalEditarPerfil()">Fechar</button>
+      </div>
+
+      <form id="form-editar-perfil" style="display: flex; flex-direction: column; gap: 14px;" onsubmit="salvarModalEditarPerfil(event)">
+        <div class="editar-campo">
+          <label for="modal-input-nome">Nome ou apelido</label>
+          <input type="text" id="modal-input-nome" maxlength="50" required />
+        </div>
+
+        <div class="editar-campo">
+          <label for="modal-input-bio">Bio / Especialidade</label>
+          <textarea id="modal-input-bio" rows="3" maxlength="220"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" class="btn" onclick="fecharModalEditarPerfil()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="bottom-nav">
+    <button type="button" class="nav-btn active" id="nav-inicio" onclick="mudarAba('inicio')">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" /></svg>
+      <span>Início</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-foruns" onclick="mudarAba('foruns')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg>
+      <span>Fóruns</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-conversas" onclick="mudarAba('conversas')">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+      <span>Conversas</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-perfil" onclick="mudarAba('perfil')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+      <span>Perfil</span>
+    </button>
+  </footer>
+
+  <script>
+    const API_URL = (
+      window.API_URL ||
+      localStorage.getItem("penguinismo_api_url") ||
+      "https://penguinismo-api.onrender.com/api"
+    ).replace(/\/+$/, "");
+
+    const CHAVE_COMENTARIOS_FORUNS = "penguinismo_comentarios_especialista";
+    const CHAVE_DIRETORIO = "penguinismo_usuarios_cadastrados";
+    const CHAVE_MENSAGENS = "penguinismo_mensagens_privadas_v2";
+    const CHAVE_POSTS_PERFIL_ESPEC = "penguinismo_posts_especialista";
+    const CHAVE_FORUNS_SALVOS_ESPEC = "penguinismo_foruns_salvos_especialista";
+    const CHAVE_INDICACOES_ESPEC = "penguinismo_indicacoes_especialista";
+
+    const forunsBase = [
+      { id: "jogos-terror", nome: "Jogos de Terror", categoria: "Games", resumo: "Explore teorias, lore e mistérios.", img: "../pinguinismo/img/fnaf easter_eggs_capa 6cmzyjnrl.jpg" },
+      { id: "sonic", nome: "Sonic", categoria: "Games", resumo: "Velocidade, jogos e personagens clássicos.", img: "../pinguinismo/img/sonic.jpg" },
+      { id: "analog-horror", nome: "Analog Horror", categoria: "Games", resumo: "Fitas VHS, transmissões perdidas e terror analógico.", img: "../pinguinismo/img/analog-horror.jpg" },
+      { id: "jogos-diversos", nome: "Jogos Diversos", categoria: "Games", resumo: "Todo tipo de game: lançamentos, dicas e recomendações.", img: "../pinguinismo/img/jogosdiversos.jpg" },
+      { id: "jogos-indie", nome: "Jogos Indie", categoria: "Games", resumo: "Joias escondidas e jogos de estúdios independentes.", img: "../pinguinismo/img/indiegames.jpg" },
+      { id: "minecraft", nome: "Minecraft", categoria: "Games", resumo: "Construções, mods, servidores e sobrevivência.", img: "../pinguinismo/img/minecraft.jpg" },
+      { id: "roblox", nome: "Roblox", categoria: "Games", resumo: "Jogos, criações, avatares e experiências no Roblox.", img: "../pinguinismo/img/roblox.webp" },
+      { id: "desenhos", nome: "Desenhos", categoria: "Cultura", resumo: "Fórum para debater e descobrir desenhos.", img: "../pinguinismo/img/mlp.webp" },
+      { id: "musica", nome: "Música", categoria: "Cultura", resumo: "Todos os gêneros, cantores, letras e instrumentos do seu gosto.", img: "../pinguinismo/img/musica.jpg" },
+      { id: "cultura-pop", nome: "Cultura Pop", categoria: "Cultura", resumo: "Filmes, séries, celebridades e tendências.", img: "../pinguinismo/img/culturapop.jpg" },
+      { id: "cultura-geek", nome: "Cultura Geek", categoria: "Cultura", resumo: "Quadrinhos, RPG, games, animes e universos fantásticos.", img: "../pinguinismo/img/992d8ebella8291a8289f83c0e8ede8d.jpg" },
+      { id: "artes", nome: "Artes", categoria: "Cultura", resumo: "Pintura, literatura, línguas e expressão criativa.", img: "../pinguinismo/img/artes.jpg" },
+      { id: "idiomas-cultura", nome: "Idiomas e Cultura", categoria: "Cultura", resumo: "Tradições, costumes, línguas estrangeiras e culturas do mundo.", img: "../pinguinismo/img/idiomas.jpg" },
+      { id: "colecionaveis", nome: "Colecionáveis", categoria: "Cultura", resumo: "Compartilhe coleções, itens raros, miniaturas e descobertas.", img: "../pinguinismo/img/colecionaveis.jpg" },
+      { id: "minions", nome: "Minions", categoria: "Cultura", resumo: "Memes, filmes e tudo sobre os amarelinhos mais famosos.", img: "../pinguinismo/img/minions.jpg" },
+      { id: "k-pop", nome: "K-pop", categoria: "Cultura", resumo: "Grupos, comebacks, coreografias e fandoms.", img: "../pinguinismo/img/kpop.webp" },
+      { id: "doramas", nome: "Doramas", categoria: "Cultura", resumo: "Séries coreanas, asiáticas e recomendações.", img: "../pinguinismo/img/dorama.jpg" },
+      { id: "dinossauros", nome: "Dinossauros", categoria: "Ciência", resumo: "Espécies, categorias e tudo sobre Paleontologia.", img: "../pinguinismo/img/dinosaur.jpg" },
+      { id: "biologia-marinha", nome: "Biologia Marinha", categoria: "Ciência", resumo: "Oceanos, animais marinhos e vida submarina.", img: "../pinguinismo/img/biologiamarinha.jpg" },
+      { id: "tecnologia-mecanica", nome: "Tecnologia e Mecânica", categoria: "Ciência", resumo: "Computadores, eletrônica, motores e engenharia.", img: "../pinguinismo/img/Imagem-referindo-a-qual-o-melhor-sistema-antifurto-para-carros-representada-por-um-escudo-iluminado-simbolo-da-seguranca-veicula.webp" },
+      { id: "humanas-historicos", nome: "Humanas e Registros Históricos", categoria: "Ciência", resumo: "História, filosofia, sociologia e documentos do passado.", img: "../pinguinismo/img/o-que-e-humanismo-contexto-historico-influencias-e-caracteristicas.png" },
+      { id: "numeros-matematica", nome: "Números & Matemática", categoria: "Ciência", resumo: "Curiosidades, padrões, cálculos, lógica e tudo sobre números.", img: "../pinguinismo/img/matematica.jpg" },
+      { id: "astronomia", nome: "Astronomia", categoria: "Ciência", resumo: "Planetas, estrelas, galáxias, espaço e os mistérios do universo.", img: "../pinguinismo/img/astronomia.jpg" },
+      { id: "busologia", nome: "Busologia", categoria: "Vida real", resumo: "Velocidade, modelos, motores e tudo relacionado a ônibus.", img: "../pinguinismo/img/busologia.jpg" },
+      { id: "culinaria", nome: "Culinária", categoria: "Vida real", resumo: "Receitas, dicas de cozinha e diversas comidas.", img: "../pinguinismo/img/culinaria.jpg" },
+      { id: "carros", nome: "Carros", categoria: "Vida real", resumo: "Modelos, motores, história, modificações e curiosidades automotivas.", img: "../pinguinismo/img/carros.jpg" },
+      { id: "lojas-supermercados", nome: "Lojas & Supermercados", categoria: "Vida real", resumo: "Marcas, produtos, embalagens, lojas antigas e curiosidades.", img: "../pinguinismo/img/lojas.jpg" },
+      { id: "animais", nome: "Animais", categoria: "Vida real", resumo: "Cães, gatos, animais selvagens, espécies e curiosidades.", img: "../pinguinismo/img/animais.jpg" },
+      { id: "futebol", nome: "Futebol", categoria: "Vida real", resumo: "Times, campeonatos, jogadores e resenha de jogo.", img: "../pinguinismo/img/futebol.jpg" },
+      { id: "aviacao", nome: "Aviação", categoria: "Vida real", resumo: "Aviões, aeroportos, companhias aéreas e spotting.", img: "../pinguinismo/img/aviao.jpg" }
+    ];
+
+    function formatarDataHoraAtual() {
+      const agora = new Date();
+      return (
+        agora.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) +
+        " " +
+        agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      );
+    }
+
+    function normalizarHandle(u) {
+      return String(u || "").trim().replace(/^@/, "").toLowerCase();
+    }
+
+    function slugSimples(texto) {
+      return String(texto || "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+    }
+
+    function extrairApelido(u) {
+      const limpo = normalizarHandle(u);
+      if (!limpo) return "Especialista";
+      if (limpo.startsWith("espec_")) {
+        const partes = limpo.split("_");
+        return partes.length >= 3 ? partes.slice(2).join("_") : (partes[1] || limpo);
+      }
+      if (limpo.startsWith("usua_penguinismo_")) {
+        return limpo.slice("usua_penguinismo_".length) || limpo;
+      }
+      if (limpo.startsWith("user_")) {
+        return limpo.slice("user_".length) || limpo;
+      }
+      return limpo;
+    }
+
+    let contaSalva = {};
+    try {
+      contaSalva =
+        JSON.parse(
+          localStorage.getItem("penguinismo_usuario_logado") ||
+          localStorage.getItem("usuarioPenguinismo") ||
+          localStorage.getItem("usuarioLogado") ||
+          "{}"
+        ) || {};
+    } catch {
+      contaSalva = {};
+    }
+
+    const usuarioAtual = (
+      contaSalva?.nomeUsuario ||
+      contaSalva?.utilizador ||
+      contaSalva?.usuario ||
+      contaSalva?.apelido ||
+      "espec_psico_line"
+    ).trim().replace(/^@/, "");
+
+    const chaveUsuarioStorage = normalizarHandle(usuarioAtual) || "especialista";
+    const apelidoAtual = extrairApelido(usuarioAtual);
+
+    const nomeSalvoEspec = localStorage.getItem(`penguinismo_nome_${chaveUsuarioStorage}`);
+    const bioSalvaEspec = localStorage.getItem(`penguinismo_bio_${chaveUsuarioStorage}`);
+
+    const nomeExibicaoInicial = (nomeSalvoEspec || contaSalva?.nome || contaSalva?.apelido || apelidoAtual).trim();
+    const bioExibicaoInicial =
+      bioSalvaEspec ||
+      contaSalva?.bio ||
+      "Acompanhamento profissional, indicação de fóruns e notas de rotina.";
+
+    document.getElementById("usuario-logado").textContent = `@${usuarioAtual}`;
+    document.getElementById("handle-sidebar").textContent = apelidoAtual;
+    document.getElementById("perfil-handle-exibicao").textContent = `@${usuarioAtual}`;
+    document.getElementById("perfil-nome-exibicao").textContent = nomeExibicaoInicial;
+    document.getElementById("perfil-bio-exibicao").textContent = bioExibicaoInicial;
+
+    function carregarJsonStorage(chave, fallback) {
+      try {
+        const raw = localStorage.getItem(chave);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function salvarJsonStorage(chave, valor) {
+      localStorage.setItem(chave, JSON.stringify(valor));
+    }
+
+    function carregarComentariosSalvos() {
+      const mapa = carregarJsonStorage(CHAVE_COMENTARIOS_FORUNS, {});
+      return mapa && typeof mapa === "object" ? mapa : {};
+    }
+
+    function salvarComentariosStorage(mapa) {
+      salvarJsonStorage(CHAVE_COMENTARIOS_FORUNS, mapa);
+    }
+
+    const comentariosStorage = carregarComentariosSalvos();
+    const foruns = forunsBase.map((f) => ({
+      ...f,
+      comentariosAjuda: Array.isArray(comentariosStorage[f.id]) ? comentariosStorage[f.id] : []
+    }));
+
+    const salvosGuardados = carregarJsonStorage(`${CHAVE_FORUNS_SALVOS_ESPEC}_${chaveUsuarioStorage}`, null);
+    const forunsSalvosIds = new Set(Array.isArray(salvosGuardados) ? salvosGuardados : []);
+
+    const indicacoesSalvas = carregarJsonStorage(`${CHAVE_INDICACOES_ESPEC}_${chaveUsuarioStorage}`, []);
+    const indicacoesFeitas = Array.isArray(indicacoesSalvas) ? indicacoesSalvas : [];
+
+    const postagensSalvas = carregarJsonStorage(`${CHAVE_POSTS_PERFIL_ESPEC}_${chaveUsuarioStorage}`, []);
+    const postagensPerfilX = Array.isArray(postagensSalvas)
+      ? postagensSalvas.map((p) => ({
+          ...p,
+          curtidas: Number(p.curtidas) || 0,
+          curtido: Boolean(p.curtido),
+          comentarios: Array.isArray(p.comentarios) ? p.comentarios : []
+        }))
+      : [];
+
+    let usuariosAutistasCadastrados = [];
+    let termoBuscaUsuarioChat = "";
+    let usuarioSelecionadoChat = null;
+    let termoBuscaForum = "";
+    let forumAbertoId = null;
+    let subAbaPerfilAtual = "postagens";
+
+    function pareceDadoCorrompido(valor) {
+      const s = String(valor || "").trim();
+      return s.startsWith("http://") || s.startsWith("https://") || s.length > 90;
+    }
+
+    function ehContaEspecialista(conta) {
+      const user = normalizarHandle(
+        conta?.nome_usuario || conta?.nomeUsuario || conta?.usuario || conta?.handle || ""
+      );
+      const perfil = String(
+        conta?.tipo_perfil || conta?.tipoPerfil || conta?.tipo || conta?.role || ""
+      ).toLowerCase();
+      return perfil.includes("espec") || user.includes("espec") || Boolean(conta?.crp);
+    }
+
+    function normalizarRegistroUsuario(item, origem = "API") {
+      if (!item || typeof item !== "object") return null;
+
+      const perfilRaw = String(
+        item.tipo_perfil || item.tipoPerfil || item.tipo || item.role || ""
+      ).toLowerCase().trim();
+
+      const nomeBruto = String(
+        item.nome_completo || item.nomeCompleto || item.nome || item.apelido || ""
+      ).trim();
+
+      const userBruto = String(
+        item.nome_usuario || item.nomeUsuario || item.usuario || item.utilizador || item.handle || ""
+      ).trim();
+
+      if (pareceDadoCorrompido(nomeBruto) || pareceDadoCorrompido(userBruto)) return null;
+      if (ehContaEspecialista(item)) return null;
+
+      const userNorm = normalizarHandle(userBruto) || slugSimples(nomeBruto);
+      if (!userNorm || userNorm === chaveUsuarioStorage) return null;
+
+      const nomeSalvo = localStorage.getItem(`penguinismo_nome_${userNorm}`);
+      const bioSalva = localStorage.getItem(`penguinismo_bio_${userNorm}`);
+      const nomeFinal = (nomeSalvo || nomeBruto || extrairApelido(userNorm)).trim();
+
+      if (!nomeFinal || pareceDadoCorrompido(nomeFinal)) return null;
+
+      const chaveUnica = item.id !== undefined && item.id !== null ? `id_${item.id}` : `u_${userNorm}`;
+
+      return {
+        chaveUnica,
+        id: item.id ?? userNorm,
+        usuario: userNorm,
+        handle: userNorm,
+        nome: nomeFinal,
+        tipoPerfil: perfilRaw || "autista",
+        foco: item.foco || "Usuário autista cadastrado",
+        nota: (bioSalva || item.bio || `Cadastrado (${origem}).`).trim()
+      };
+    }
+
+    function lerUsuariosLocaisCadastrados() {
+      const mapa = new Map();
+      const chaves = [
+        CHAVE_DIRETORIO,
+        "usuariosPenguinismo",
+        "contasPenguinismo",
+        "pinguinismo_usuarios",
+        "penguinismo_usuarios",
+        "usuarios"
+      ];
+
+      chaves.forEach((chave) => {
+        try {
+          const bruto = JSON.parse(localStorage.getItem(chave) || "[]");
+          const arr = Array.isArray(bruto) ? bruto : Object.values(bruto || {});
+          arr.forEach((item) => {
+            const reg = normalizarRegistroUsuario(item, "Login local");
+            if (reg) mapa.set(reg.usuario, reg);
+          });
+        } catch {}
+      });
+
+      return Array.from(mapa.values());
+    }
+
+    function extrairArrayDeRespostaAPI(data) {
+      if (Array.isArray(data)) return data;
+      if (!data || typeof data !== "object") return [];
+      for (const chave of ["usuarios", "autistas", "pacientes", "perfis", "contas", "users", "data", "rows", "items", "resultado"]) {
+        if (Array.isArray(data[chave])) return data[chave];
+      }
+      return [];
+    }
+
+    async function carregarUsuariosAutistasDaAPI(forcarAviso = false) {
+      const statusEl = document.getElementById("status-api-usuarios");
+      if (statusEl && forcarAviso) {
+        statusEl.textContent = "Buscando usuários cadastrados na API...";
+      }
+
+      const mapa = new Map();
+      lerUsuariosLocaisCadastrados().forEach((u) => mapa.set(u.usuario, u));
+
+      const rotas = [
+        `${API_URL}/usuarios`,
+        `${API_URL}/usuarios/autistas`,
+        `${API_URL}/autistas`,
+        `${API_URL}/pacientes`,
+        `${API_URL}/perfis`,
+        `${API_URL}/contas`
+      ];
+
+      let respondeuAPI = false;
+      for (const url of rotas) {
+        try {
+          const resp = await fetch(url, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const json = await resp.json().catch(() => null);
+          const lista = extrairArrayDeRespostaAPI(json);
+          if (lista.length > 0) {
+            respondeuAPI = true;
+            lista.forEach((item) => {
+              const reg = normalizarRegistroUsuario(item, "API / Supabase");
+              if (reg) mapa.set(reg.usuario, reg);
+            });
+          }
+        } catch {}
+      }
+
+      usuariosAutistasCadastrados = Array.from(mapa.values());
+      salvarJsonStorage(CHAVE_DIRETORIO, usuariosAutistasCadastrados);
+
+      if (statusEl) {
+        statusEl.textContent = respondeuAPI
+          ? `${usuariosAutistasCadastrados.length} usuário(s) autista(s) encontrado(s) na API e cadastro.`
+          : `${usuariosAutistasCadastrados.length} usuário(s) autista(s) carregado(s) localmente.`;
+      }
+
+      filtrarPacientes();
+      renderListaChats();
+      renderMensagens();
+    }
+
+    function renderPacientes(lista = usuariosAutistasCadastrados) {
+      const cardsHtml =
+        lista
+          .map(
+            (p) => `
+              <article class="info-card sem-imagem clicavel" onclick="abrirConversaComUsuarioPelaLista('${p.usuario}')">
+                <div>
+                  <div class="card-top">
+                    <span class="card-title">${p.nome}</span>
+                    <span class="card-handle">@${p.handle}</span>
+                  </div>
+                  <span class="tag-foco">${p.foco}</span>
+                  <p class="card-nota" style="margin-top: 10px;">${p.nota}</p>
+                </div>
+                <div class="card-meta">
+                  <span>Perfil: ${p.tipoPerfil}</span>
+                  <span style="color: #38bdf8; font-weight: 700;">Conversar →</span>
+                </div>
+              </article>
+            `
+          )
+          .join("") || "<p style='color: var(--muted);'>Nenhum usuário autista encontrado.</p>";
+
+      document.getElementById("grid-pacientes").innerHTML = cardsHtml;
+    }
+
+    function abrirConversaComUsuarioPelaLista(usuarioHandle) {
+      const alvo = usuariosAutistasCadastrados.find((u) => u.usuario === normalizarHandle(usuarioHandle));
+      if (!alvo) return;
+      usuarioSelecionadoChat = alvo;
+      mudarAba("conversas");
+      renderListaChats();
+      renderMensagens();
+    }
+
+    function filtrarPacientes() {
+      const termo = (document.getElementById("busca-paciente")?.value || "").toLowerCase().trim();
+      if (!termo) {
+        renderPacientes(usuariosAutistasCadastrados);
+        return;
+      }
+      const filtrados = usuariosAutistasCadastrados.filter(
+        (p) =>
+          p.nome.toLowerCase().includes(termo) ||
+          p.handle.toLowerCase().includes(termo) ||
+          String(p.id).toLowerCase().includes(termo)
+      );
+      renderPacientes(filtrados);
+    }
+
+    function obterUsuariosFiltradosChat() {
+      const termo = termoBuscaUsuarioChat.toLowerCase().trim();
+      if (!termo) return usuariosAutistasCadastrados;
+      return usuariosAutistasCadastrados.filter((u) => {
+        const alvo = `${u.nome} @${u.usuario} ${u.foco} ${u.nota}`.toLowerCase();
+        return alvo.includes(termo);
+      });
+    }
+
+    function filtrarUsuariosAutistasChat(valor) {
+      termoBuscaUsuarioChat = valor || "";
+      renderListaChats();
+      const filtrados = obterUsuariosFiltradosChat();
+      if (
+        filtrados.length > 0 &&
+        (!usuarioSelecionadoChat || !filtrados.some((u) => u.usuario === usuarioSelecionadoChat.usuario))
+      ) {
+        usuarioSelecionadoChat = filtrados[0];
+        renderMensagens();
+      }
+    }
+
+    function chaveParChat(a, b) {
+      return [normalizarHandle(a), normalizarHandle(b)].sort().join("___");
+    }
+
+    function lerMensagensLocaisPar(userA, userB) {
+      const mapa = carregarJsonStorage(CHAVE_MENSAGENS, {});
+      const arr = mapa?.[chaveParChat(userA, userB)];
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function salvarMensagemLocalPar(userA, userB, msg) {
+      const mapa = carregarJsonStorage(CHAVE_MENSAGENS, {});
+      const chave = chaveParChat(userA, userB);
+      if (!Array.isArray(mapa[chave])) mapa[chave] = [];
+      mapa[chave].push(msg);
+      salvarJsonStorage(CHAVE_MENSAGENS, mapa);
+    }
+
+    function renderListaChats() {
+      const el = document.getElementById("lista-chats");
+      if (!el) return;
+      const lista = obterUsuariosFiltradosChat();
+
+      if (lista.length === 0) {
+        usuarioSelecionadoChat = null;
+        el.innerHTML = `<p style="font-size:0.82rem; color:var(--muted); padding: 8px;">Nenhum usuário autista cadastrado encontrado.</p>`;
+        return;
+      }
+
+      if (!usuarioSelecionadoChat || !lista.some((u) => u.usuario === usuarioSelecionadoChat.usuario)) {
+        usuarioSelecionadoChat = lista[0];
+      }
+
+      el.innerHTML = lista
+        .map((u) => {
+          const msgs = lerMensagensLocaisPar(usuarioAtual, u.usuario);
+          const ultima = msgs[msgs.length - 1]?.texto || `@${u.usuario}`;
+          const ativo = usuarioSelecionadoChat?.usuario === u.usuario ? "ativo" : "";
+          return `
+            <div class="chat-item ${ativo}" onclick="selecionarChat('${u.usuario}')">
+              <strong>${u.nome}</strong>
+              <span>@${u.usuario}</span>
+              <span>${ultima.slice(0, 38)}${ultima.length > 38 ? "..." : ""}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function renderMensagens() {
+      const box = document.getElementById("chat-mensagens");
+      const nomeEl = document.getElementById("chat-paciente-nome");
+      const handleEl = document.getElementById("chat-paciente-handle");
+      if (!box || !nomeEl || !handleEl) return;
+
+      if (!usuarioSelecionadoChat) {
+        nomeEl.textContent = "Nenhum usuário selecionado";
+        handleEl.textContent = "Apenas usuários autistas cadastrados aparecem aqui";
+        box.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">Cadastre um usuário autista no login/API para iniciar uma conversa.</p>`;
+        return;
+      }
+
+      nomeEl.textContent = usuarioSelecionadoChat.nome;
+      handleEl.textContent = `@${usuarioSelecionadoChat.usuario} · ${usuarioSelecionadoChat.foco}`;
+
+      const locaisAntes = lerMensagensLocaisPar(usuarioAtual, usuarioSelecionadoChat.usuario);
+
+      try {
+        const resp = await fetch(
+          `${API_URL}/mensagens?de=${encodeURIComponent(chaveUsuarioStorage)}&para=${encodeURIComponent(usuarioSelecionadoChat.usuario)}`
+        );
+        if (resp.ok) {
+          const msgsApi = await resp.json();
+          const listaMsgs = extrairArrayDeRespostaAPI(msgsApi);
+          if (listaMsgs.length > locaisAntes.length) {
+            const mapa = carregarJsonStorage(CHAVE_MENSAGENS, {});
+            mapa[chaveParChat(usuarioAtual, usuarioSelecionadoChat.usuario)] = listaMsgs.map((m) => ({
+              de: normalizarHandle(m.de || m.remetente || m.remetente_usuario || ""),
+              para: normalizarHandle(m.para || m.destinatario || m.destinatario_usuario || ""),
+              autor:
+                normalizarHandle(m.de || m.remetente || m.remetente_usuario || "") === chaveUsuarioStorage
+                  ? "especialista"
+                  : "paciente",
+              texto: m.texto || m.mensagem || "",
+              hora: m.hora || ""
+            }));
+            salvarJsonStorage(CHAVE_MENSAGENS, mapa);
+          }
+        }
+      } catch {}
+
+      const msgs = lerMensagensLocaisPar(usuarioAtual, usuarioSelecionadoChat.usuario);
+      if (msgs.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">Nenhuma mensagem ainda com <strong>${usuarioSelecionadoChat.nome}</strong> (@${usuarioSelecionadoChat.usuario}).</p>`;
+        return;
+      }
+
+      const nomeEspec = document.getElementById("perfil-nome-exibicao")?.textContent?.trim() || apelidoAtual;
+      box.innerHTML = msgs
+        .map((m) => {
+          const souEu = m.autor === "especialista" || normalizarHandle(m.de) === chaveUsuarioStorage;
+          return `
+            <div class="msg ${souEu ? "especialista" : "paciente"}">
+              <small>${souEu ? nomeEspec : usuarioSelecionadoChat.nome}${m.hora ? ` · ${m.hora}` : ""}</small>
+              <div>${m.texto}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function selecionarChat(usuarioHandle) {
+      const alvo = usuariosAutistasCadastrados.find((u) => u.usuario === normalizarHandle(usuarioHandle));
+      if (!alvo) return;
+      usuarioSelecionadoChat = alvo;
+      renderListaChats();
+      renderMensagens();
+    }
+
+    async function enviarMensagem(e) {
+      e.preventDefault();
+      const input = document.getElementById("input-mensagem");
+      const texto = (input?.value || "").trim();
+      if (!texto || !usuarioSelecionadoChat) return;
+
+      const hora = formatarDataHoraAtual();
+      const payload = {
+        de: chaveUsuarioStorage,
+        para: usuarioSelecionadoChat.usuario,
+        autor: "especialista",
+        texto,
+        hora
+      };
+
+      salvarMensagemLocalPar(usuarioAtual, usuarioSelecionadoChat.usuario, payload);
+      input.value = "";
+      renderListaChats();
+      await renderMensagens();
+
+      try {
+        await fetch(`${API_URL}/mensagens`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch {}
+    }
+
+    const textareaX = document.getElementById("texto-post-x");
+    textareaX.addEventListener("input", () => {
+      document.getElementById("contador-x").textContent = `${textareaX.value.length} / 280`;
+    });
+
+    function cardForumHtml(f) {
+      const estaSalvo = forunsSalvosIds.has(f.id);
+      return `
+        <article class="info-card clicavel" onclick="abrirModalForum('${f.id}')">
+          <img src="${f.img}" alt="${f.nome}" class="forum-capa" onerror="this.style.display='none';" />
+          <div class="forum-corpo">
+            <div>
+              <div class="card-top">
+                <span class="card-title">${f.nome}</span>
+                ${estaSalvo ? '<span style="font-size:0.74rem; color:#38bdf8; font-weight:700;">✓ Salvo</span>' : ""}
+              </div>
+              <span class="tag-foco">${f.categoria}</span>
+              <p class="card-nota" style="margin-top: 8px;">${f.resumo}</p>
+            </div>
+            <div class="card-meta">
+              <span>${f.comentariosAjuda.length} comentário(s)</span>
+              <span style="color: #38bdf8; font-weight: 700;">Abrir →</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function filtrarForuns() {
+      const input = document.getElementById("busca-forum-aba");
+      termoBuscaForum = input ? input.value : "";
+      renderForuns();
+    }
+
+    function renderForuns() {
+      const termo = termoBuscaForum.toLowerCase().trim();
+      const filtrados = foruns.filter(
+        (f) =>
+          f.nome.toLowerCase().includes(termo) ||
+          f.categoria.toLowerCase().includes(termo) ||
+          f.resumo.toLowerCase().includes(termo)
+      );
+
+      const ordemCategorias = ["Games", "Cultura", "Ciência", "Vida real"];
+      const containerCategorias = document.getElementById("conteudo-foruns-categorias");
+      const blocos = ordemCategorias
+        .map((cat) => {
+          const itens = filtrados.filter((f) => f.categoria === cat);
+          if (itens.length === 0) return "";
+          return `
+            <div class="grupo-categoria">
+              <div class="grupo-titulo">
+                <span>${cat}</span>
+                <span>${itens.length} ${itens.length === 1 ? "comunidade" : "comunidades"}</span>
+              </div>
+              <div class="cards-grid">
+                ${itens.map(cardForumHtml).join("")}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      containerCategorias.innerHTML = blocos || "<p style='color: var(--muted);'>Nenhum fórum corresponde à busca.</p>";
+    }
+
+    function abrirModalForum(id) {
+      const f = foruns.find((item) => item.id === id);
+      if (!f) return;
+      forumAbertoId = id;
+
+      document.getElementById("modal-forum-categoria").textContent = f.categoria;
+      document.getElementById("modal-forum-titulo").textContent = f.nome;
+      document.getElementById("modal-forum-resumo").textContent = f.resumo;
+
+      const select = document.getElementById("select-paciente-envio");
+      select.innerHTML =
+        usuariosAutistasCadastrados
+          .map((p) => `<option value="${p.usuario}">${p.nome} (@${p.usuario})</option>`)
+          .join("") || `<option value="">Nenhum usuário autista cadastrado</option>`;
+
+      atualizarBotaoSalvarModal();
+      renderComentariosForum();
+      const modal = document.getElementById("modal-forum");
+      modal.classList.add("aberto");
+      modal.style.display = "flex";
+    }
+
+    function fecharModalForum() {
+      forumAbertoId = null;
+      const modal = document.getElementById("modal-forum");
+      modal.classList.remove("aberto");
+      modal.style.display = "none";
+    }
+
+    function fecharModalBackdrop(e) {
+      if (e.target && e.target.id === "modal-forum") fecharModalForum();
+    }
+
+    function atualizarBotaoSalvarModal() {
+      const btn = document.getElementById("btn-salvar-forum");
+      if (!forumAbertoId) return;
+      if (forunsSalvosIds.has(forumAbertoId)) {
+        btn.textContent = "✓ Salvo";
+        btn.classList.add("salvo");
+      } else {
+        btn.textContent = "Salvar";
+        btn.classList.remove("salvo");
+      }
+    }
+
+    function alternarSalvarForumAtual() {
+      if (!forumAbertoId) return;
+      if (forunsSalvosIds.has(forumAbertoId)) {
+        forunsSalvosIds.delete(forumAbertoId);
+      } else {
+        forunsSalvosIds.add(forumAbertoId);
+      }
+      salvarJsonStorage(`${CHAVE_FORUNS_SALVOS_ESPEC}_${chaveUsuarioStorage}`, Array.from(forunsSalvosIds));
+      atualizarBotaoSalvarModal();
+      renderForuns();
+      if (document.getElementById("aba-perfil").classList.contains("active")) {
+        mudarSubAbaPerfil(subAbaPerfilAtual);
+      }
+    }
+
+    async function adicionarComentarioAjuda(e) {
+      e.preventDefault();
+      const input = document.getElementById("input-comentario-ajuda");
+      const texto = input.value.trim();
+      const f = foruns.find((item) => item.id === forumAbertoId);
+      if (!texto || !f) return;
+
+      const nomeAutor = document.getElementById("perfil-nome-exibicao").textContent.trim() || apelidoAtual;
+      const novoComentario = {
+        forumId: f.id,
+        forumNome: f.nome,
+        autor: nomeAutor,
+        usuario: usuarioAtual,
+        texto,
+        data: formatarDataHoraAtual()
+      };
+
+      f.comentariosAjuda.unshift(novoComentario);
+      const mapa = carregarComentariosSalvos();
+      mapa[f.id] = f.comentariosAjuda;
+      salvarComentariosStorage(mapa);
+
+      input.value = "";
+      renderComentariosForum();
+      renderForuns();
+
+      try {
+        await fetch(`${API_URL}/foruns/${encodeURIComponent(f.id)}/comentarios`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(novoComentario)
+        });
+      } catch {}
+    }
+
+    function renderComentariosForum() {
+      const f = foruns.find((item) => item.id === forumAbertoId);
+      const lista = document.getElementById("lista-comentarios-forum");
+      if (!f || f.comentariosAjuda.length === 0) {
+        lista.innerHTML = `<p class="card-nota">Nenhum comentário registrado ainda para este fórum.</p>`;
+        return;
+      }
+
+      lista.innerHTML = f.comentariosAjuda
+        .map(
+          (c) => `
+            <div class="comentario-item">
+              <small>${c.autor || apelidoAtual}${c.usuario ? ` (@${c.usuario})` : ""} · ${c.data || ""}</small>
+              <div>${typeof c === "string" ? c : c.texto}</div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    async function enviarForumParaPaciente() {
+      const f = foruns.find((item) => item.id === forumAbertoId);
+      const alvoUsuario = normalizarHandle(document.getElementById("select-paciente-envio").value);
+      const paciente = usuariosAutistasCadastrados.find((p) => p.usuario === alvoUsuario);
+      if (!f || !paciente) return;
+
+      const ultimoComent = f.comentariosAjuda[0];
+      const textoComent = ultimoComent ? (typeof ultimoComent === "string" ? ultimoComent : ultimoComent.texto) : "";
+      const notaResumo = textoComent ? ` · Nota do especialista: ${textoComent}` : "";
+      const textoMsg = `Indicação de fórum (${f.categoria}): "${f.nome}"${notaResumo}`;
+      const hora = formatarDataHoraAtual();
+
+      const payload = {
+        de: chaveUsuarioStorage,
+        para: paciente.usuario,
+        autor: "especialista",
+        texto: textoMsg,
+        hora
+      };
+
+      salvarMensagemLocalPar(usuarioAtual, paciente.usuario, payload);
+
+      try {
+        await fetch(`${API_URL}/mensagens`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch {}
+
+      indicacoesFeitas.unshift({
+        forum: f.nome,
+        categoria: f.categoria,
+        paciente: paciente.nome,
+        usuarioPaciente: paciente.usuario,
+        hora
+      });
+      salvarJsonStorage(`${CHAVE_INDICACOES_ESPEC}_${chaveUsuarioStorage}`, indicacoesFeitas);
+
+      fecharModalForum();
+      usuarioSelecionadoChat = paciente;
+      mudarAba("conversas");
+      renderListaChats();
+      await renderMensagens();
+    }
+
+    function editarPerfil(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+
+      const nomeAtual = document.getElementById("perfil-nome-exibicao")?.textContent?.trim() || apelidoAtual;
+      const bioAtual = document.getElementById("perfil-bio-exibicao")?.textContent?.trim() || "";
+
+      const inputNome = document.getElementById("modal-input-nome");
+      const inputBio = document.getElementById("modal-input-bio");
+      if (inputNome) inputNome.value = nomeAtual;
+      if (inputBio) inputBio.value = bioAtual;
+
+      const modal = document.getElementById("modal-editar-perfil");
+      if (modal) {
+        modal.classList.add("aberto");
+        modal.style.display = "flex";
+      }
+    }
+
+    function fecharModalEditarPerfil() {
+      const modal = document.getElementById("modal-editar-perfil");
+      if (modal) {
+        modal.classList.remove("aberto");
+        modal.style.display = "none";
+      }
+    }
+
+    function fecharModalEditarPerfilBackdrop(e) {
+      if (e.target && e.target.id === "modal-editar-perfil") {
+        fecharModalEditarPerfil();
+      }
+    }
+
+    function salvarModalEditarPerfil(e) {
+      if (e) e.preventDefault();
+
+      const inputNome = document.getElementById("modal-input-nome");
+      const inputBio = document.getElementById("modal-input-bio");
+      const novoNome = (inputNome?.value || "").trim() || apelidoAtual;
+      const novaBio = (inputBio?.value || "").trim();
+
+      const nomeEl = document.getElementById("perfil-nome-exibicao");
+      const bioEl = document.getElementById("perfil-bio-exibicao");
+
+      if (nomeEl) nomeEl.textContent = novoNome;
+      if (bioEl) bioEl.textContent = novaBio;
+
+      localStorage.setItem(`penguinismo_nome_${chaveUsuarioStorage}`, novoNome);
+      localStorage.setItem(`penguinismo_bio_${chaveUsuarioStorage}`, novaBio);
+
+      try {
+        const atualSessao = JSON.parse(localStorage.getItem("usuarioPenguinismo") || "{}");
+        atualSessao.nome = novoNome;
+        atualSessao.apelido = novoNome;
+        atualSessao.bio = novaBio;
+        localStorage.setItem("usuarioPenguinismo", JSON.stringify(atualSessao));
+        localStorage.setItem("penguinismo_usuario_logado", JSON.stringify(atualSessao));
+      } catch {}
+
+      fecharModalEditarPerfil();
+      renderMensagens();
+      if (document.getElementById("aba-perfil")?.classList.contains("active")) {
+        mudarSubAbaPerfil(subAbaPerfilAtual);
+      }
+    }
+
+    async function publicarNoPerfil(e) {
+      e.preventDefault();
+      const texto = textareaX.value.trim();
+      if (!texto) return;
+
+      const hora = formatarDataHoraAtual();
+      const novaNota = {
+        id: `nota_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        autor: document.getElementById("perfil-nome-exibicao").textContent.trim() || apelidoAtual,
+        usuario: chaveUsuarioStorage,
+        texto,
+        hora,
+        curtidas: 0,
+        curtido: false,
+        comentarios: []
+      };
+
+      postagensPerfilX.unshift(novaNota);
+      salvarJsonStorage(`${CHAVE_POSTS_PERFIL_ESPEC}_${chaveUsuarioStorage}`, postagensPerfilX);
+
+      textareaX.value = "";
+      document.getElementById("contador-x").textContent = "0 / 280";
+      mudarSubAbaPerfil("postagens");
+
+      try {
+        await fetch(`${API_URL}/perfil/publicacoes`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(novaNota)
+        });
+      } catch {}
+    }
+
+    function alternarCurtidaPostPerfil(postId) {
+      const post = postagensPerfilX.find((p) => String(p.id) === String(postId));
+      if (!post) return;
+
+      post.curtido = !post.curtido;
+      const atualCurtidas = Number(post.curtidas) || 0;
+      post.curtidas = post.curtido ? atualCurtidas + 1 : Math.max(0, atualCurtidas - 1);
+
+      salvarJsonStorage(`${CHAVE_POSTS_PERFIL_ESPEC}_${chaveUsuarioStorage}`, postagensPerfilX);
+      mudarSubAbaPerfil("postagens");
+    }
+
+    function adicionarComentarioPostPerfil(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById(`input-com-post-${postId}`);
+      const texto = (input?.value || "").trim();
+      if (!texto) return;
+
+      const post = postagensPerfilX.find((p) => String(p.id) === String(postId));
+      if (!post) return;
+
+      if (!Array.isArray(post.comentarios)) post.comentarios = [];
+      post.comentarios.push({
+        id: `com_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        autor: document.getElementById("perfil-nome-exibicao").textContent.trim() || apelidoAtual,
+        usuario: usuarioAtual,
+        texto,
+        data: formatarDataHoraAtual()
+      });
+
+      salvarJsonStorage(`${CHAVE_POSTS_PERFIL_ESPEC}_${chaveUsuarioStorage}`, postagensPerfilX);
+      input.value = "";
+      mudarSubAbaPerfil("postagens");
+    }
+
+    function mudarSubAbaPerfil(subAba) {
+      subAbaPerfilAtual = subAba;
+      document.querySelectorAll(".perfil-tab-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById(`ptab-${subAba}`).classList.add("active");
+
+      const area = document.getElementById("perfil-conteudo-aba");
+      if (subAba === "postagens") {
+        if (postagensPerfilX.length === 0) {
+          area.innerHTML = `<div class="perfil-vazio"><p>Nenhuma publicação feita ainda.</p></div>`;
+        } else {
+          area.innerHTML = `
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              ${postagensPerfilX
+                .map((p) => {
+                  const comentarios = Array.isArray(p.comentarios) ? p.comentarios : [];
+                  const comentariosHtml = comentarios
+                    .map(
+                      (c) => `
+                        <div class="post-comentario-linha">
+                          <small>${c.autor || apelidoAtual}${c.usuario ? ` (@${c.usuario})` : ""} · ${c.data || ""}</small>
+                          <div>${c.texto}</div>
+                        </div>
+                      `
+                    )
+                    .join("");
+
+                  return `
+                    <article class="post-x">
+                      <div class="post-x-topo">
+                        <strong>${p.autor || document.getElementById("perfil-nome-exibicao").textContent}</strong>
+                        <span>${p.hora || ""}</span>
+                      </div>
+                      <p style="font-size: 0.92rem; line-height: 1.45;">${p.texto}</p>
+
+                      <div class="post-x-acoes">
+                        <button type="button" class="btn-curtir-post ${p.curtido ? "curtido" : ""}" onclick="alternarCurtidaPostPerfil('${p.id}')">
+                          ${p.curtido ? "♥ Curtido" : "♡ Curtir"} (${Number(p.curtidas) || 0})
+                        </button>
+                        <span style="font-size: 0.78rem; color: var(--muted);">${comentarios.length} comentário(s)</span>
+                      </div>
+
+                      <div class="post-comentarios-box">
+                        ${comentariosHtml}
+                        <form class="post-comentario-form" onsubmit="adicionarComentarioPostPerfil(event, '${p.id}')">
+                          <input type="text" id="input-com-post-${p.id}" placeholder="Escrever comentário..." required />
+                          <button type="submit" class="btn btn-primary">Comentar</button>
+                        </form>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join("")}
+            </div>
+          `;
+        }
+      } else if (subAba === "salvos") {
+        const salvosLista = foruns.filter((f) => forunsSalvosIds.has(f.id));
+        if (salvosLista.length === 0) {
+          area.innerHTML = `
+            <div class="perfil-vazio">
+              <p>Nenhum fórum salvo ainda.</p>
+              <button type="button" class="btn btn-primary" onclick="mudarAba('foruns')">Explorar fóruns para salvar</button>
+            </div>
+          `;
+        } else {
+          area.innerHTML = `<div class="cards-grid">${salvosLista.map(cardForumHtml).join("")}</div>`;
+        }
+      } else if (subAba === "indicacoes") {
+        if (indicacoesFeitas.length === 0) {
+          area.innerHTML = `
+            <div class="perfil-vazio">
+              <p>Nenhuma indicação enviada para usuários ainda.</p>
+              <button type="button" class="btn btn-primary" onclick="mudarAba('foruns')">Escolher fórum para indicar</button>
+            </div>
+          `;
+        } else {
+          area.innerHTML = `
+            <div class="cards-grid">
+              ${indicacoesFeitas
+                .map(
+                  (item) => `
+                    <article class="info-card sem-imagem">
+                      <span class="card-title">${item.forum}</span>
+                      <span class="tag-foco">${item.categoria}</span>
+                      <p class="card-nota" style="margin-top: 8px;">Enviado no chat para <strong>${item.paciente}</strong>${item.hora ? ` · ${item.hora}` : ""}.</p>
+                    </article>
+                  `
+                )
+                .join("")}
+            </div>
+          `;
+        }
+      }
+    }
+
+    function mudarAba(aba) {
+      document.querySelectorAll(".tab-view").forEach((el) => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+
+      const alvo = document.getElementById(`aba-${aba}`);
+      if (alvo) alvo.classList.add("active");
+
+      const navBtn = document.getElementById(`nav-${aba}`);
+      if (navBtn) navBtn.classList.add("active");
+
+      const layout = document.getElementById("layout-principal");
+      const sidebar = document.getElementById("sidebar-especialista");
+      if (aba === "perfil") {
+        layout.classList.add("full-width");
+        sidebar.style.display = "none";
+        mudarSubAbaPerfil(subAbaPerfilAtual);
+      } else {
+        layout.classList.remove("full-width");
+        sidebar.style.display = "block";
+      }
+    }
+
+    function sair() {
+      localStorage.removeItem("penguinismo_usuario_logado");
+      localStorage.removeItem("usuarioPenguinismo");
+      localStorage.removeItem("usuarioLogado");
+      window.location.href = "../../login.html";
+    }
+
+    renderForuns();
+    carregarUsuariosAutistasDaAPI();
+  </script>
+</body>
+</html>

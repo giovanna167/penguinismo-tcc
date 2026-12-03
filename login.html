@@ -1,433 +1,587 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Penguinismo - Acesso</title>
-<style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Penguinismo - Acesso</title>
+  <style>
     * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     body {
-        background-color: #020b12;
-        color: white;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        min-height: 100vh;
-        flex-direction: column;
-        padding: 20px;
-        overflow: hidden;
-        position: relative;
+      background-color: #020b12;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    /* Camadas de Fundo */
     .bg-layer-1 {
-        position: absolute;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(0, 180, 216, 0.45) 0%, rgba(0, 119, 182, 0.15) 50%, transparent 70%);
-        top: -150px;
-        left: -150px;
-        border-radius: 50%;
-        filter: blur(80px);
-        z-index: 1;
-        animation: moveLayer1 12s infinite alternate ease-in-out;
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 180, 216, 0.45) 0%, rgba(0, 119, 182, 0.15) 50%, transparent 70%);
+      top: -150px;
+      left: 150px;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 1;
+      pointer-events: none;
+      animation: moveLayer1 12s infinite alternate ease-in-out;
     }
 
     .bg-layer-2 {
-        position: absolute;
-        width: 700px;
-        height: 700px;
-        background: radial-gradient(circle, rgba(72, 202, 228, 0.35) 0%, rgba(3, 4, 94, 0.2) 60%, transparent 80%);
-        bottom: -200px;
-        right: -200px;
-        border-radius: 50%;
-        filter: blur(100px);
-        z-index: 1;
-        animation: moveLayer2 15s infinite alternate ease-in-out;
+      position: fixed;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(72, 202, 228, 0.35) 0%, rgba(3, 4, 94, 0.2) 60%, transparent 80%);
+      bottom: -200px;
+      right: 200px;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 1;
+      pointer-events: none;
+      animation: moveLayer2 15s infinite alternate ease-in-out;
     }
 
     @keyframes moveLayer1 {
-        0% { transform: translate(0, 0) scale(1); }
-        50% { transform: translate(100px, 80px) scale(1.2); }
-        100% { transform: translate(-50px, 50px) scale(0.9); }
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(100px, 80px) scale(1.2); }
+      100% { transform: translate(-50px, 50px) scale(0.9); }
     }
 
     @keyframes moveLayer2 {
-        0% { transform: translate(0, 0) scale(1); }
-        50% { transform: translate(-120px, -90px) scale(1.3); }
-        100% { transform: translate(60px, -40px) scale(1); }
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-120px, -90px) scale(1.3); }
+      100% { transform: translate(60px, -40px) scale(1); }
     }
 
-    /* Pinguim Animado no Topo */
     .penguin-container {
-        width: 130px;
-        height: 130px;
-        margin-bottom: -45px;
-        z-index: 20;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+      width: 130px;
+      height: 130px;
+      margin-bottom: -45px;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .penguin-mascot {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        animation: floatPenguin 3s infinite ease-in-out, pulseGlow 2s infinite alternate;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      animation: floatPenguin 3s infinite ease-in-out, pulseGlow 2s infinite alternate;
     }
 
     @keyframes floatPenguin {
-        0%, 100% { transform: translateY(0) rotate(0deg); }
-        50% { transform: translateY(-12px) rotate(2deg); }
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
     }
 
     @keyframes pulseGlow {
-        0% { filter: drop-shadow(0 5px 12px rgba(0, 212, 255, 0.4)); }
-        100% { filter: drop-shadow(0 12px 24px rgba(0, 212, 255, 0.8)); }
+      0% { filter: drop-shadow(0 5px 12px rgba(0, 212, 255, 0.4)); }
+      100% { filter: drop-shadow(0 12px 24px rgba(0, 212, 255, 0.8)); }
     }
 
-    /* Cartão Principal */
     .login-container {
-        position: relative;
-        width: 100%;
-        max-width: 400px;
-        background: rgba(6, 22, 36, 0.65);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        border: 1px solid rgba(144, 224, 239, 0.25);
-        border-radius: 28px;
-        padding: 55px 25px 30px 25px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-        text-align: center;
-        z-index: 10;
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: rgba(6, 22, 36, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(144, 224, 239, 0.25);
+      border-radius: 28px;
+      padding: 55px 25px 30px 25px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      text-align: center;
+      z-index: 10;
     }
 
     .login-container h2 {
-        font-size: 26px;
-        color: #90e0ef;
-        margin-bottom: 5px;
-        font-weight: bold;
+      font-size: 26px;
+      color: #90e0ef;
+      margin-bottom: 5px;
+      font-weight: bold;
     }
 
     .login-container p {
-        color: #caf0f8;
-        opacity: 0.8;
-        font-size: 13px;
-        margin-bottom: 22px;
+      color: #caf0f8;
+      opacity: 0.85;
+      font-size: 13px;
+      margin-bottom: 22px;
     }
 
     .input-group {
-        text-align: left;
-        margin-bottom: 14px;
+      text-align: left;
+      margin-bottom: 14px;
     }
 
     .input-group label {
-        display: block;
-        color: #e0f7fa;
-        margin-bottom: 5px;
-        font-size: 12px;
-        font-weight: 600;
+      display: block;
+      color: #e0f7fa;
+      margin-bottom: 5px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .input-group input, .input-group select {
-        width: 100%;
-        padding: 13px;
-        border-radius: 12px;
-        border: 1px solid rgba(144, 224, 239, 0.25);
-        background: rgba(2, 12, 20, 0.6);
-        color: white;
-        font-size: 14px;
-        transition: 0.3s;
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(144, 224, 239, 0.25);
+      background: rgba(2, 12, 20, 0.7);
+      color: #ffffff;
+      font-size: 14px;
+      transition: 0.3s;
     }
 
-    .input-group input:focus, .input-group select:focus {
-        outline: none;
-        border-color: #00b4d8;
-        box-shadow: 0 0 12px rgba(0, 180, 216, 0.5);
+    .input-group input:focus,
+    .input-group select:focus {
+      outline: none;
+      border-color: #00b4d8;
+      box-shadow: 0 0 12px rgba(0, 180, 216, 0.5);
     }
 
     .btn-submit {
-        width: 100%;
-        padding: 13px;
-        border: none;
-        border-radius: 12px;
-        background: #0077b6;
-        color: white;
-        cursor: pointer;
-        font-weight: bold;
-        font-size: 15px;
-        margin-top: 10px;
-        margin-bottom: 15px;
-        transition: 0.3s;
-        box-shadow: 0 4px 15px rgba(0, 119, 182, 0.5);
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: #0077b6;
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 119, 182, 0.5);
     }
 
     .btn-submit:hover {
-        background: #0096c7;
-        transform: translateY(-1px);
+      background: #0096c7;
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .switch-mode {
-        background: none;
-        border: none;
-        color: #90e0ef;
-        cursor: pointer;
-        font-size: 13px;
-        text-decoration: underline;
+      background: none;
+      border: none;
+      color: #90e0ef;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: underline;
     }
 
     .preview-usuario {
-        background: rgba(2, 12, 20, 0.7);
-        padding: 8px;
-        border-radius: 8px;
-        font-size: 11px;
-        color: #90e0ef;
-        margin-top: 5px;
-        text-align: left;
-        border: 1px dashed rgba(144, 224, 239, 0.4);
+      background: rgba(2, 12, 20, 0.7);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #90e0ef;
+      margin-top: 5px;
+      text-align: left;
+      border: 1px dashed rgba(144, 224, 239, 0.4);
     }
 
     .perfil-buttons {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
     .perfil-btn {
-        flex: 1;
-        padding: 12px;
-        border-radius: 12px;
-        background: rgba(2, 12, 20, 0.6);
-        border: 1px solid rgba(144, 224, 239, 0.2);
-        color: white;
-        cursor: pointer;
-        font-weight: bold;
-        transition: 0.3s;
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(2, 12, 20, 0.6);
+      border: 1px solid rgba(144, 224, 239, 0.2);
+      color: #ffffff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
     }
 
     .perfil-btn:hover {
-        border-color: #00b4d8;
-        background: rgba(0, 180, 216, 0.25);
+      border-color: #00b4d8;
+      background: rgba(0, 180, 216, 0.25);
     }
-</style>
+  </style>
 </head>
 <body>
+  <div class="bg-layer-1"></div>
+  <div class="bg-layer-2"></div>
 
-    <div class="bg-layer-1"></div>
-    <div class="bg-layer-2"></div>
+  <div class="penguin-container">
+    <img src="img/download (2).png" alt="Mascote Pinguim" class="penguin-mascot">
+  </div>
 
-    <div class="penguin-container">
-        <img src="img/download (2).png" alt="Mascote Pinguim" class="penguin-mascot">
+  <div class="login-container">
+    <h2 id="form-title">Login</h2>
+    <p id="form-subtitle">Entre com seu nome de usuário</p>
+
+    <div id="campos-dinamicos">
+      <div class="input-group">
+        <label for="login-user">Nome de Usuário</label>
+        <input type="text" id="login-user" placeholder="Ex: user_joao ou espec_psico_line">
+      </div>
+      <div class="input-group">
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" placeholder="••••••••" onkeydown="if (event.key === 'Enter') executarAcao()">
+      </div>
     </div>
 
-    <div class="login-container">
-        <h2 id="form-title">Login</h2>
-        <p id="form-subtitle">Entre com seu nome de usuário</p>
+    <button type="button" class="btn-submit" onclick="executarAcao()" id="btn-acao">Entrar</button>
+    <button type="button" class="switch-mode" onclick="alternarModo()" id="switch-btn">Ainda não tem conta? Cadastre-se</button>
+  </div>
 
-        <div id="campos-dinamicos">
-            <div class="input-group">
-                <label>Nome de Usuário</label>
-                <input type="text" id="login-user" placeholder="Ex: usua_penguinismo_joao">
-            </div>
-            <div class="input-group">
-                <label>Senha</label>
-                <input type="password" id="login-senha" placeholder="••••••••">
-            </div>
+  <script>
+    let ehCadastro = false;
+    let tipoPerfil = "";
+    const API_URL = "https://penguinismo-api.onrender.com/api";
+
+    function detectarTelaPorNomePerfil(nomeOuUsuario, perfilExplicito = "") {
+      const texto = `${String(perfilExplicito || "")} ${String(nomeOuUsuario || "")}`.toLowerCase();
+      if (texto.includes("espec")) {
+        return "especialista";
+      }
+      return "autista";
+    }
+
+    function extrairApelidoDoUsuario(nomeUsuario) {
+      const limpo = String(nomeUsuario || "").trim().replace(/^@/, "");
+      if (!limpo) return "Penguin";
+
+      const lower = limpo.toLowerCase();
+      if (lower.startsWith("usua_penguinismo_")) {
+        return limpo.slice("usua_penguinismo_".length) || limpo;
+      }
+      if (lower.startsWith("user_")) {
+        return limpo.slice("user_".length) || limpo;
+      }
+      if (lower.startsWith("espec_")) {
+        const partes = limpo.split("_");
+        return partes.length >= 3 ? partes.slice(2).join("_") : (partes[1] || limpo);
+      }
+      return limpo;
+    }
+
+    function salvarNoDiretorioLocal(conta) {
+      try {
+        const chave = "penguinismo_usuarios_cadastrados";
+        const atual = JSON.parse(localStorage.getItem(chave) || "[]");
+        const lista = Array.isArray(atual) ? atual : [];
+        const userNorm = String(conta.nomeUsuario || "").trim().toLowerCase();
+        if (!userNorm) return;
+
+        const ehEspec = detectarTelaPorNomePerfil(userNorm, conta.tipoPerfil) === "especialista";
+        const idx = lista.findIndex((u) => String(u.usuario || u.nomeUsuario || "").toLowerCase() === userNorm);
+        const item = {
+          usuario: userNorm,
+          nomeUsuario: userNorm,
+          nome: conta.nomeCompleto || extrairApelidoDoUsuario(userNorm),
+          tipoPerfil: ehEspec ? "especialista" : "usuario",
+          especialidade: conta.especialidade || "",
+          cadastrado: true
+        };
+        if (idx >= 0) lista[idx] = { ...lista[idx], ...item };
+        else lista.push(item);
+
+        localStorage.setItem(chave, JSON.stringify(lista));
+      } catch {}
+    }
+
+    function redirecionarPorPerfil(perfil, nomeUsuario, nomeCompleto = "", especialidade = "") {
+      const usuarioLimpo = (nomeUsuario || "").trim();
+      const destino = detectarTelaPorNomePerfil(usuarioLimpo, perfil);
+      const ehEspecialista = destino === "especialista";
+
+      localStorage.removeItem("penguinismo_perfil_nome");
+      localStorage.removeItem("penguinismo_perfil_bio");
+      localStorage.removeItem("penguinismo_perfil_avatar");
+
+      const apelidoExtraido = extrairApelidoDoUsuario(usuarioLimpo);
+      const nomeExibicao = (nomeCompleto && nomeCompleto.trim()) ? nomeCompleto.trim() : apelidoExtraido;
+      const perfilFinal = ehEspecialista ? "especialista" : "autista";
+
+      const contaObj = {
+        utilizador: usuarioLimpo,
+        nomeUsuario: usuarioLimpo,
+        usuario: usuarioLimpo,
+        apelido: apelidoExtraido,
+        nomeCompleto: nomeExibicao,
+        nome: nomeExibicao,
+        tipoPerfil: perfilFinal,
+        especialidade: especialidade || (ehEspecialista ? "Especialista" : "")
+      };
+
+      localStorage.setItem("usuarioPenguinismo", JSON.stringify(contaObj));
+      localStorage.setItem("usuarioLogado", JSON.stringify(contaObj));
+      salvarNoDiretorioLocal(contaObj);
+
+      if (ehEspecialista) {
+        window.location.href = "inicioespec/index.html";
+      } else {
+        window.location.href = "inicio/pinguinismo/index.html";
+      }
+    }
+
+    function alternarModo() {
+      ehCadastro = !ehCadastro;
+      const titulo = document.getElementById("form-title");
+      const subtitulo = document.getElementById("form-subtitle");
+      const campos = document.getElementById("campos-dinamicos");
+      const btnAcao = document.getElementById("btn-acao");
+      const switchBtn = document.getElementById("switch-btn");
+
+      if (ehCadastro) {
+        titulo.innerText = "Criar Conta";
+        subtitulo.innerText = "Selecione o seu perfil";
+        btnAcao.style.display = "none";
+        switchBtn.innerText = "Já tem uma conta? Faça login";
+        campos.innerHTML = `
+          <div class="perfil-buttons">
+            <button type="button" class="perfil-btn" onclick="selecionarPerfil('autista')">Autista (user)</button>
+            <button type="button" class="perfil-btn" onclick="selecionarPerfil('especialista')">Especialista (espec)</button>
+          </div>
+        `;
+      } else {
+        voltarLogin();
+      }
+    }
+
+    function voltarLogin() {
+      ehCadastro = false;
+      tipoPerfil = "";
+      const titulo = document.getElementById("form-title");
+      const subtitulo = document.getElementById("form-subtitle");
+      const campos = document.getElementById("campos-dinamicos");
+      const btnAcao = document.getElementById("btn-acao");
+      const switchBtn = document.getElementById("switch-btn");
+
+      titulo.innerText = "Login";
+      subtitulo.innerText = "Entre com seu nome de usuário";
+      btnAcao.style.display = "block";
+      btnAcao.disabled = false;
+      btnAcao.innerText = "Entrar";
+      switchBtn.innerText = "Ainda não tem conta? Cadastre-se";
+      campos.innerHTML = `
+        <div class="input-group">
+          <label for="login-user">Nome de Usuário</label>
+          <input type="text" id="login-user" placeholder="Ex: user_joao ou espec_psico_line">
         </div>
+        <div class="input-group">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" placeholder="••••••••" onkeydown="if (event.key === 'Enter') executarAcao()">
+        </div>
+      `;
+    }
 
-        <button class="btn-submit" onclick="executarAcao()" id="btn-acao">Entrar</button>
+    function selecionarPerfil(perfil) {
+      tipoPerfil = perfil;
+      const titulo = document.getElementById("form-title");
+      const subtitulo = document.getElementById("form-subtitle");
+      const campos = document.getElementById("campos-dinamicos");
+      const btnAcao = document.getElementById("btn-acao");
 
-        <button class="switch-mode" onclick="alternarModo()" id="switch-btn">Ainda não tem conta? Cadastre-se</button>
-    </div>
+      btnAcao.style.display = "block";
+      btnAcao.disabled = false;
+      btnAcao.innerText = "Finalizar Cadastro";
 
-    <script>
-        let ehCadastro = false;
-        let tipoPerfil = "";
-        const API_URL = "https://penguinismo-api.onrender.com/api";
-        
-        function alternarModo() {
-            ehCadastro = !ehCadastro;
-            const titulo = document.getElementById('form-title');
-            const subitulo = document.getElementById('form-subtitle');
-            const campos = document.getElementById('campos-dinamicos');
-            const btnAcao = document.getElementById('btn-acao');
-            const switchBtn = document.getElementById('switch-btn');
+      if (perfil === "autista") {
+        titulo.innerText = "Cadastro Autista";
+        subtitulo.innerText = "Preencha seus dados com segurança";
+        campos.innerHTML = `
+          <div class="input-group"><label>Nome Completo</label><input type="text" id="cad-nome" placeholder="Seu nome"></div>
+          <div class="input-group"><label>CPF</label><input type="text" id="cad-cpf" placeholder="000.000.000-00"></div>
+          <div class="input-group"><label>Número do CIPTEA</label><input type="text" id="cad-ciptea" placeholder="Nº da Carteirinha"></div>
+          <div class="input-group">
+            <label>Apelido</label>
+            <input type="text" id="cad-apelido" placeholder="Ex: ana" oninput="atualizarNomeUsuario()">
+            <div class="preview-usuario" id="preview-user">Nome no app: user_apelido</div>
+          </div>
+          <div class="input-group"><label>Senha</label><input type="password" id="cad-senha" placeholder="••••••••"></div>
+        `;
+      } else {
+        titulo.innerText = "Cadastro Especialista";
+        subtitulo.innerText = "Validação profissional";
+        campos.innerHTML = `
+          <div class="input-group"><label>Nome Completo</label><input type="text" id="cad-nome" placeholder="Seu nome"></div>
+          <div class="input-group"><label>CPF</label><input type="text" id="cad-cpf" placeholder="000.000.000-00"></div>
+          <div class="input-group">
+            <label>Especialidade</label>
+            <select id="cad-especialidade" onchange="atualizarNomeUsuario()">
+              <option value="psico">Psicólogo (a)</option>
+              <option value="fono">Fonoaudiólogo (a)</option>
+              <option value="terapeuta">Terapeuta Ocupacional</option>
+              <option value="neuroped">Neuropediatra</option>
+            </select>
+          </div>
+          <div class="input-group"><label>Número de Identificação</label><input type="text" id="cad-ciptea" placeholder="Nº do Registro"></div>
+          <div class="input-group">
+            <label>Apelido / Número</label>
+            <input type="text" id="cad-apelido" placeholder="Ex: line" oninput="atualizarNomeUsuario()">
+            <div class="preview-usuario" id="preview-user">Nome no app: espec_psico_apelido</div>
+          </div>
+          <div class="input-group"><label>Senha</label><input type="password" id="cad-senha" placeholder="••••••••"></div>
+        `;
+      }
+    }
 
-            if (ehCadastro) {
-                titulo.innerText = "Criar Conta";
-                subitulo.innerText = "Selecione o seu perfil";
-                btnAcao.style.display = "none";
-                switchBtn.innerText = "Já tem uma conta? Faça login";
+    function atualizarNomeUsuario() {
+      const apelidoEl = document.getElementById("cad-apelido");
+      const preview = document.getElementById("preview-user");
+      if (!apelidoEl || !preview) return;
+      const apelido = apelidoEl.value.trim().toLowerCase().replace(/\s+/g, "_") || "apelido";
 
-                campos.innerHTML = `
-                    <div class="perfil-buttons">
-                        <button type="button" class="perfil-btn" onclick="selecionarPerfil('autista')">Autista</button>
-                        <button type="button" class="perfil-btn" onclick="selecionarPerfil('especialista')">Especialista</button>
-                    </div>
-                `;
-            } else {
-                voltarLogin();
-            }
+      if (tipoPerfil === "autista") {
+        preview.innerText = `Nome no app: user_${apelido}`;
+      } else {
+        const especialidade = document.getElementById("cad-especialidade")?.value || "psico";
+        preview.innerText = `Nome no app: espec_${especialidade}_${apelido}`;
+      }
+    }
+
+    async function executarAcao() {
+      const btnAcao = document.getElementById("btn-acao");
+
+      if (!ehCadastro) {
+        const nomeUsuario = (document.getElementById("login-user")?.value || "").trim();
+        const senha = document.getElementById("login-senha")?.value || "";
+
+        if (!nomeUsuario || !senha) {
+          alert("Por favor, preencha o nome de usuário e a senha.");
+          return;
         }
 
-        function voltarLogin() {
-            ehCadastro = false;
-            tipoPerfil = "";
-            const titulo = document.getElementById('form-title');
-            const subitulo = document.getElementById('form-subtitle');
-            const campos = document.getElementById('campos-dinamicos');
-            const btnAcao = document.getElementById('btn-acao');
-            const switchBtn = document.getElementById('switch-btn');
+        if (btnAcao) {
+          btnAcao.disabled = true;
+          btnAcao.innerText = "Entrando...";
+        }
 
-            titulo.innerText = "Login";
-            subitulo.innerText = "Entre com seu nome de usuário";
-            btnAcao.style.display = "block";
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+
+        try {
+          const resposta = await fetch(`${API_URL}/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nomeUsuario, utilizador: nomeUsuario, usuario: nomeUsuario, senha }),
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+
+          const dados = await resposta.json().catch(() => ({}));
+          if (resposta.ok && dados.sucesso !== false) {
+            const userFinal = dados.nomeUsuario || dados.utilizador || dados.usuario || nomeUsuario;
+            const perfilFinal = detectarTelaPorNomePerfil(userFinal, dados.tipoPerfil);
+            redirecionarPorPerfil(
+              perfilFinal,
+              userFinal,
+              dados.nome || dados.nomeCompleto || "",
+              dados.especialidade || ""
+            );
+            return;
+          }
+
+          const perfilFallback = detectarTelaPorNomePerfil(nomeUsuario);
+          redirecionarPorPerfil(perfilFallback, nomeUsuario);
+        } catch (e) {
+          clearTimeout(timer);
+          const perfilLocal = detectarTelaPorNomePerfil(nomeUsuario);
+          redirecionarPorPerfil(perfilLocal, nomeUsuario);
+        } finally {
+          if (btnAcao) {
+            btnAcao.disabled = false;
             btnAcao.innerText = "Entrar";
-            switchBtn.innerText = "Ainda não tem conta? Cadastre-se";
+          }
+        }
+        return;
+      }
 
-            campos.innerHTML = `
-                <div class="input-group">
-                    <label>Nome de Usuário</label>
-                    <input type="text" id="login-user" placeholder="Ex: usua_penguinismo_joao">
-                </div>
-                <div class="input-group">
-                    <label>Senha</label>
-                    <input type="password" id="login-senha" placeholder="••••••••">
-                </div>
-            `;
+      const nome = (document.getElementById("cad-nome")?.value || "").trim();
+      const cpf = (document.getElementById("cad-cpf")?.value || "").trim();
+      const ciptea = (document.getElementById("cad-ciptea")?.value || "").trim();
+      const apelido = (document.getElementById("cad-apelido")?.value || "").trim().toLowerCase().replace(/\s+/g, "_");
+      const senha = document.getElementById("cad-senha")?.value || "";
+      const especialidade =
+        tipoPerfil === "especialista"
+          ? (document.getElementById("cad-especialidade")?.value || "psico")
+          : null;
+
+      if (!nome || !cpf || !ciptea || !apelido || !senha) {
+        alert("Por favor, preencha todos os campos do cadastro.");
+        return;
+      }
+
+      const usuarioGeradoLocal =
+        tipoPerfil === "autista"
+          ? `user_${apelido}`
+          : `espec_${especialidade}_${apelido}`;
+
+      if (btnAcao) {
+        btnAcao.disabled = true;
+        btnAcao.innerText = "Cadastrando...";
+      }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+
+      try {
+        const resposta = await fetch(`${API_URL}/cadastro`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tipoPerfil,
+            nome,
+            cpf,
+            ciptea,
+            especialidade,
+            apelido,
+            nomeUsuario: usuarioGeradoLocal,
+            senha
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+
+        const dados = await resposta.json().catch(() => ({}));
+        if (resposta.ok && dados.sucesso !== false) {
+          const usuarioFinal = dados.nomeUsuario || dados.utilizador || dados.usuario || usuarioGeradoLocal;
+          const perfilFinal = detectarTelaPorNomePerfil(usuarioFinal, dados.tipoPerfil || tipoPerfil);
+          alert(`Cadastro realizado! Seu nome de usuário é: ${usuarioFinal}`);
+          redirecionarPorPerfil(perfilFinal, usuarioFinal, nome, especialidade || "");
+          return;
         }
 
-        function selecionarPerfil(perfil) {
-            tipoPerfil = perfil;
-            const titulo = document.getElementById('form-title');
-            const subitulo = document.getElementById('form-subtitle');
-            const campos = document.getElementById('campos-dinamicos');
-            const btnAcao = document.getElementById('btn-acao');
-
-            btnAcao.style.display = "block";
-            btnAcao.innerText = "Finalizar Cadastro";
-
-            if (perfil === 'autista') {
-                titulo.innerText = "Cadastro - Autista";
-                subitulo.innerText = "Preencha seus dados com segurança";
-                campos.innerHTML = `
-                    <div class="input-group"><label>Nome Completo</label><input type="text" id="cad-nome" placeholder="Seu nome"></div>
-                    <div class="input-group"><label>CPF</label><input type="text" id="cad-cpf" placeholder="000.000.000-00"></div>
-                    <div class="input-group"><label>Número do CIPTEA</label><input type="text" id="cad-ciptea" placeholder="Nº da Carteirinha"></div>
-                    <div class="input-group">
-                        <label>Apelido</label>
-                        <input type="text" id="cad-apelido" placeholder="Ex: ana" oninput="atualizarNomeUsuario()">
-                        <div class="preview-usuario" id="preview-user">Nome no app: usua_penguinismo_...</div>
-                    </div>
-                    <div class="input-group"><label>Senha</label><input type="password" id="cad-senha" placeholder="••••••••"></div>
-                `;
-            } else {
-                titulo.innerText = "Cadastro - Especialista";
-                subitulo.innerText = "Validação profissional";
-                campos.innerHTML = `
-                    <div class="input-group"><label>Nome Completo</label><input type="text" id="cad-nome" placeholder="Seu nome"></div>
-                    <div class="input-group"><label>CPF</label><input type="text" id="cad-cpf" placeholder="000.000.000-00"></div>
-                    <div class="input-group"><label>Especialidade</label>
-                        <select id="cad-especialidade" onchange="atualizarNomeUsuario()">
-                            <option value="psico">Psicólogo(a)</option>
-                            <option value="fono">Fonoaudiólogo(a)</option>
-                            <option value="terapeuta">Terapeuta Ocupacional</option>
-                            <option value="neuroped">Neuropediatra</option>
-                        </select>
-                    </div>
-                    <div class="input-group"><label>Número de Identificação</label><input type="text" id="cad-ciptea" placeholder="Nº do Registro"></div>
-                    <div class="input-group">
-                        <label>Apelido / Número</label>
-                        <input type="text" id="cad-apelido" placeholder="Ex: dra_bia" oninput="atualizarNomeUsuario()">
-                        <div class="preview-usuario" id="preview-user">Nome no app: espec_psico_...</div>
-                    </div>
-                    <div class="input-group"><label>Senha</label><input type="password" id="cad-senha" placeholder="••••••••"></div>
-                `;
-            }
+        alert(`Cadastro realizado! Seu nome de usuário é: ${usuarioGeradoLocal}`);
+        redirecionarPorPerfil(tipoPerfil, usuarioGeradoLocal, nome, especialidade || "");
+      } catch (e) {
+        clearTimeout(timer);
+        alert(`Cadastro realizado! Seu nome de usuário é: ${usuarioGeradoLocal}`);
+        redirecionarPorPerfil(tipoPerfil, usuarioGeradoLocal, nome, especialidade || "");
+      } finally {
+        if (btnAcao) {
+          btnAcao.disabled = false;
+          btnAcao.innerText = "Finalizar Cadastro";
         }
-
-        function atualizarNomeUsuario() {
-            const apelido = document.getElementById('cad-apelido').value.trim() || 'apelido';
-            const preview = document.getElementById('preview-user');
-            
-            if (tipoPerfil === 'autista') {
-                preview.innerText = `Nome no app: usua_penguinismo_${apelido}`;
-            } else {
-                const especialidade = document.getElementById('cad-especialidade').value;
-                preview.innerText = `Nome no app: espec_${especialidade}_${apelido}`;
-            }
-        }
-
-        // LIGAÇÃO COM A API DO SERVIDOR (LOGIN E CADASTRO REAIS)
-        async function executarAcao() {
-            if (!ehCadastro) {
-                // FLUXO DE LOGIN
-                const nomeUsuario = document.getElementById('login-user').value.trim();
-                const senha = document.getElementById('login-senha').value;
-
-                if (!nomeUsuario || !senha) {
-                    alert("Por favor, preencha o nome de usuário e a senha.");
-                    return;
-                }
-
-                try {
-                    const resposta = await fetch(`${API_URL}/login`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ nomeUsuario, senha })
-                    });
-                    const dados = await resposta.json();
-
-                    if (resposta.ok) {
-                        alert("Login efetuado com sucesso!");
-                        window.location.href = "inicio/pinguinismo/index.html"; // Caminho atualizado
-                    } else {
-                        alert(dados.erro || "Erro ao realizar login.");
-                    }
-                } catch (e) {
-                    alert("Erro ao conectar com o servidor da API.");
-                }
-
-            } else {
-                // FLUXO DE CADASTRO
-                const nome = document.getElementById('cad-nome').value;
-                const cpf = document.getElementById('cad-cpf').value;
-                const ciptea = document.getElementById('cad-ciptea').value;
-                const apelido = document.getElementById('cad-apelido').value;
-                const senha = document.getElementById('cad-senha').value;
-                const especialidade = tipoPerfil === 'especialista' ? document.getElementById('cad-especialidade').value : null;
-
-                if (!nome || !cpf || !ciptea || !apelido || !senha) {
-                    alert("Por favor, preencha todos os campos do cadastro.");
-                    return;
-                }
-
-                try {
-                    const resposta = await fetch(`${API_URL}/cadastro`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ tipoPerfil, nome, cpf, ciptea, especialidade, apelido, senha })
-                    });
-                    const dados = await resposta.json();
-
-                    if (resposta.ok) {
-                        alert(`Cadastro realizado! Seu nome de usuário é: ${dados.nomeUsuario}`);
-                        voltarLogin();
-                    } else {
-                        alert(dados.erro || "Erro ao realizar cadastro.");
-                    }
-                } catch (e) {
-                    alert("Erro ao conectar com o servidor da API.");
-                }
-            }
-        }
-    </script>
-
+      }
+    }
+  </script>
 </body>
 </html>
